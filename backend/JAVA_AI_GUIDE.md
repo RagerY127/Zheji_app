@@ -5,7 +5,7 @@
 **项目名称**：辙迹  
 **后端技术栈**：Spring Boot 3.2.x + Java 21  
 **数据库**：PostgreSQL（生产）/ H2（开发）  
-**核心功能**：用户认证、AI路线生成、路线规划、游记管理、社区互动、摄影师系统（预留）、皮肤系统（预留）  
+**核心功能**：用户认证、AI路线生成、路线规划、游记管理、社区互动、用户关注、积分系统、浏览足迹、摄影师系统（预留）、皮肤系统（预留）  
 
 ---
 
@@ -128,6 +128,9 @@ src/main/java/com/travel/planner/
 │   ├── RouteController.java         # 路线规划接口
 │   ├── JournalController.java       # 游记管理接口
 │   ├── InteractionController.java   # 互动功能接口
+│   ├── FollowController.java        # 关注系统接口
+│   ├── PointController.java          # 积分系统接口
+│   ├── BrowseController.java        # 浏览足迹接口
 │   ├── PhotographerController.java  # 摄影师接口（预留）
 │   └── SkinController.java          # 皮肤接口（预留）
 ├── service/                         # 业务逻辑层
@@ -137,6 +140,9 @@ src/main/java/com/travel/planner/
 │   ├── GaodeService.java            # 高德API调用封装
 │   ├── JournalService.java          # 游记业务逻辑
 │   ├── InteractionService.java      # 互动功能服务
+│   ├── FollowService.java           # 关注系统服务
+│   ├── PointService.java            # 积分系统服务
+│   ├── BrowseHistoryService.java    # 浏览足迹服务
 │   ├── PhotographerService.java     # 摄影师服务（预留）
 │   └── SkinService.java             # 皮肤服务（预留）
 ├── repository/                      # 数据访问层
@@ -147,6 +153,10 @@ src/main/java/com/travel/planner/
 │   ├── TravelJournalRepository.java # 游记数据访问
 │   ├── JournalImageRepository.java  # 游记图片数据访问
 │   ├── InteractionRepository.java   # 互动数据访问
+│   ├── FollowRepository.java        # 关注数据访问
+│   ├── PointTransactionRepository.java # 积分变动数据访问
+│   ├── UserBrowseHistoryRepository.java # 浏览足迹数据访问
+│   ├── UserJournalCollectRepository.java # 收藏游记数据访问
 │   ├── PhotographerRepository.java  # 摄影师数据访问（预留）
 │   └── SkinRepository.java          # 皮肤数据访问（预留）
 ├── model/                           # 数据库实体模型
@@ -157,6 +167,10 @@ src/main/java/com/travel/planner/
 │   ├── TravelJournal.java           # 游记实体
 │   ├── JournalImage.java            # 游记图片实体
 │   ├── Interaction.java             # 互动实体
+│   ├── Follow.java                  # 关注关系实体
+│   ├── PointTransaction.java        # 积分变动实体
+│   ├── UserBrowseHistory.java       # 浏览足迹实体
+│   ├── UserJournalCollect.java      # 收藏游记实体
 │   ├── Photographer.java            # 摄影师实体（预留）
 │   └── Skin.java                    # 皮肤实体（预留）
 ├── dto/                             # 数据传输对象
@@ -167,7 +181,10 @@ src/main/java/com/travel/planner/
 │   │   ├── AIGenerateRequest.java
 │   │   ├── JournalCreateRequest.java
 │   │   ├── JournalUpdateRequest.java
-│   │   └── InteractionRequest.java
+│   │   ├── InteractionRequest.java
+│   │   ├── FollowRequest.java
+│   │   ├── PointExchangeRequest.java
+│   │   └── BrowseRecordRequest.java
 │   └── response/                    # 响应DTO
 │       ├── UserDTO.java
 │       ├── POIDTO.java
@@ -175,7 +192,10 @@ src/main/java/com/travel/planner/
 │       ├── TravelJournalDTO.java
 │       ├── JournalImageDTO.java
 │       ├── AIGenerateResponse.java
-│       └── ApiResponse.java
+│       ├── ApiResponse.java
+│       ├── FollowDTO.java
+│       ├── PointTransactionDTO.java
+│       └── BrowseHistoryDTO.java
 ├── exception/                       # 异常处理
 │   ├── GlobalExceptionHandler.java  # 全局异常处理
 │   ├── BusinessException.java       # 业务异常定义
@@ -533,6 +553,155 @@ public class Skin {
 - `GET /api/skins` - 获取皮肤列表
 - `POST /api/skins/{id}` - 切换皮肤
 
+### 9. 关注系统
+
+**功能说明**：用户可单向关注其他用户，支持关注列表和粉丝列表查询
+
+**数据模型**：
+```java
+@Entity
+@Data
+@Table(name = "follow")
+public class Follow {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @ManyToOne
+    @JoinColumn(name = "follower_id", nullable = false)
+    private User follower;
+    
+    @ManyToOne
+    @JoinColumn(name = "following_id", nullable = false)
+    private User following;
+    
+    private LocalDateTime createdAt;
+}
+```
+
+**核心逻辑**：
+```java
+@Service
+public class FollowService {
+    public void followUser(Long followerId, Long followingId) {
+        if (followerId.equals(followingId)) {
+            throw new BusinessException("不能关注自己");
+        }
+        if (followRepository.existsByFollowerIdAndFollowingId(followerId, followingId)) {
+            throw new BusinessException("已关注该用户");
+        }
+        Follow follow = new Follow();
+        follow.setFollowerId(followerId);
+        follow.setFollowingId(followingId);
+        followRepository.save(follow);
+    }
+    
+    public void unfollowUser(Long followerId, Long followingId) {
+        followRepository.deleteByFollowerIdAndFollowingId(followerId, followingId);
+    }
+}
+```
+
+### 10. 积分系统
+
+**功能说明**：用户通过签到、完成行程、游记被点赞等方式获取积分，可用于商城兑换
+
+**积分获取规则**：
+- 每日签到：+5 积分
+- 完成行程：+20 积分
+- 游记被点赞：+2 积分/次
+- 游记被收藏：+5 积分/次
+
+**数据模型**：
+```java
+@Entity
+@Data
+@Table(name = "point_transaction")
+public class PointTransaction {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+    
+    private Integer amount;
+    private String reason;
+    private Long relatedId;
+    private Integer balanceAfter;
+    private LocalDateTime createdAt;
+}
+```
+
+**核心逻辑**：
+```java
+@Service
+public class PointService {
+    @Autowired
+    private UserRepository userRepository;
+    @Autowired
+    private PointTransactionRepository transactionRepository;
+    
+    public void addPoints(Long userId, int amount, String reason, Long relatedId) {
+        User user = userRepository.findById(userId)
+            .orElseThrow(() -> new ResourceNotFoundException("用户不存在"));
+        
+        int newBalance = user.getPoints() + amount;
+        user.setPoints(newBalance);
+        userRepository.save(user);
+        
+        PointTransaction tx = new PointTransaction();
+        tx.setUserId(userId);
+        tx.setAmount(amount);
+        tx.setReason(reason);
+        tx.setRelatedId(relatedId);
+        tx.setBalanceAfter(newBalance);
+        transactionRepository.save(tx);
+    }
+    
+    public boolean exchangePoints(Long userId, int cost, String item) {
+        User user = userRepository.findById(userId)
+            .orElseThrow(() -> new ResourceNotFoundException("用户不存在"));
+        
+        if (user.getPoints() < cost) {
+            throw new BusinessException("积分不足");
+        }
+        
+        addPoints(userId, -cost, "商城兑换", null);
+        return true;
+    }
+}
+```
+
+### 11. 浏览足迹
+
+**功能说明**：自动记录用户浏览的游记、POI、路线，支持足迹回溯和删除
+
+**核心逻辑**：
+```java
+@Service
+public class BrowseHistoryService {
+    public void recordBrowse(Long userId, String targetType, Long targetId) {
+        UserBrowseHistory history = new UserBrowseHistory();
+        history.setUserId(userId);
+        history.setTargetType(targetType);
+        history.setTargetId(targetId);
+        history.setBrowsedAt(LocalDateTime.now());
+        historyRepository.save(history);
+    }
+    
+    public List<BrowseHistoryDTO> getBrowseHistory(Long userId, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by("browsed_at").descending());
+        return historyRepository.findByUserIdOrderByBrowsedAtDesc(userId, pageable)
+            .getContent()
+            .stream()
+            .map(this::convertToDTO)
+            .toList();
+    }
+}
+```
+
 ---
 
 ## 五、数据模型设计
@@ -547,6 +716,8 @@ public class Skin {
 | email | VARCHAR(100) | UNIQUE | 邮箱 |
 | phone | VARCHAR(20) | UNIQUE | 手机号 |
 | password | VARCHAR(255) | NOT NULL | 密码（BCrypt加密） |
+| points | INT | DEFAULT 0 | 用户积分 |
+| language | VARCHAR(10) | DEFAULT 'zh' | 界面语言（zh/en/ja） |
 | is_photographer | BOOLEAN | DEFAULT false | 是否摄影师 |
 | photographer_status | VARCHAR(20) | DEFAULT 'pending' | 摄影师审核状态 |
 | created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 创建时间 |
@@ -640,6 +811,60 @@ public class Skin {
 | target_id | BIGINT | NOT NULL | 目标ID |
 | interaction_type | VARCHAR(20) | NOT NULL | 互动类型：like/collect |
 | created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 创建时间 |
+
+### 5.8 关注表（follow）
+
+**说明**：单向关注关系，用户A关注用户B
+
+| 字段名 | 类型 | 约束 | 说明 |
+|--------|------|------|------|
+| id | BIGINT | PRIMARY KEY AUTO_INCREMENT | 关注ID |
+| follower_id | BIGINT | FOREIGN KEY, NOT NULL | 关注者用户ID |
+| following_id | BIGINT | FOREIGN KEY, NOT NULL | 被关注者用户ID |
+| created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 关注时间 |
+
+**索引**：`UNIQUE(follower_id, following_id)` 防止重复关注
+
+### 5.9 积分变动记录表（point_transaction）
+
+**说明**：记录每次积分变动，用于商城兑换和积分来源追溯
+
+| 字段名 | 类型 | 约束 | 说明 |
+|--------|------|------|------|
+| id | BIGINT | PRIMARY KEY AUTO_INCREMENT | 变动记录ID |
+| user_id | BIGINT | FOREIGN KEY, NOT NULL | 用户ID |
+| amount | INT | NOT NULL | 变动积分（正数增加，负数减少） |
+| reason | VARCHAR(50) | NOT NULL | 变动原因：签到/完成行程/游记被点赞/商城兑换/管理员调整 |
+| related_id | BIGINT | | 关联业务ID（如游记ID、路线ID等） |
+| balance_after | INT | NOT NULL | 变动后积分余额 |
+| created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 变动时间 |
+
+### 5.10 浏览足迹表（user_browse_history）
+
+**说明**：记录用户的浏览历史，支持足迹回溯
+
+| 字段名 | 类型 | 约束 | 说明 |
+|--------|------|------|------|
+| id | BIGINT | PRIMARY KEY AUTO_INCREMENT | 足迹ID |
+| user_id | BIGINT | FOREIGN KEY, NOT NULL | 用户ID |
+| target_type | VARCHAR(20) | NOT NULL | 目标类型：journal/poi/route |
+| target_id | BIGINT | NOT NULL | 目标ID |
+| browsed_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 浏览时间 |
+
+**索引**：`INDEX(user_id, browsed_at)` 按时间排序查询足迹
+
+### 5.11 收藏游记表（user_journal_collect）
+
+**说明**：用户收藏的游记记录
+
+| 字段名 | 类型 | 约束 | 说明 |
+|--------|------|------|------|
+| id | BIGINT | PRIMARY KEY AUTO_INCREMENT | 收藏ID |
+| user_id | BIGINT | FOREIGN KEY, NOT NULL | 用户ID |
+| journal_id | BIGINT | FOREIGN KEY, NOT NULL | 游记ID |
+| collected_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 收藏时间 |
+
+**索引**：`UNIQUE(user_id, journal_id)` 防止重复收藏
 
 ---
 
@@ -789,6 +1014,43 @@ public class Skin {
 | `/api/skins` | GET | 获取皮肤列表 | 公开 |
 | `/api/skins/{id}` | POST | 切换皮肤 | 登录 |
 
+### 6.8 关注接口
+
+| 接口 | 方法 | 说明 | 权限 |
+|------|------|------|------|
+| `/api/follows/{userId}` | POST | 关注用户 | 登录 |
+| `/api/follows/{userId}` | DELETE | 取消关注 | 登录 |
+| `/api/follows/following` | GET | 获取关注列表 | 登录 |
+| `/api/follows/followers` | GET | 获取粉丝列表 | 登录 |
+| `/api/follows/check/{userId}` | GET | 检查是否已关注 | 登录 |
+
+### 6.9 积分接口
+
+| 接口 | 方法 | 说明 | 权限 |
+|------|------|------|------|
+| `/api/points` | GET | 获取当前积分 | 登录 |
+| `/api/points/transactions` | GET | 获取积分变动记录 | 登录 |
+| `/api/points/exchange` | POST | 积分兑换（商城） | 登录 |
+| `/api/points/checkin` | POST | 每日签到获取积分 | 登录 |
+
+### 6.10 浏览足迹接口
+
+| 接口 | 方法 | 说明 | 权限 |
+|------|------|------|------|
+| `/api/browse/history` | GET | 获取浏览足迹列表 | 登录 |
+| `/api/browse/record` | POST | 记录浏览足迹 | 登录 |
+| `/api/browse/history/{id}` | DELETE | 删除单条足迹 | 登录 |
+| `/api/browse/history` | DELETE | 清空所有足迹 | 登录 |
+
+### 6.11 用户收藏游记接口
+
+| 接口 | 方法 | 说明 | 权限 |
+|------|------|------|------|
+| `/api/users/collects` | GET | 获取收藏游记列表 | 登录 |
+| `/api/users/collects/{journalId}` | POST | 收藏游记 | 登录 |
+| `/api/users/collects/{journalId}` | DELETE | 取消收藏游记 | 登录 |
+| `/api/users/collects/check/{journalId}` | GET | 检查是否已收藏 | 登录 |
+
 ---
 
 ## 七、安全配置
@@ -821,6 +1083,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/**", "/api/journals", "/api/journals/{id}").permitAll()
                 .requestMatchers("/api/photographers").permitAll()
                 .requestMatchers("/api/skins").permitAll()
+                .requestMatchers("/api/follows/**", "/api/points/**", "/api/browse/**", "/api/users/collects/**").authenticated()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
@@ -932,9 +1195,10 @@ spring.jpa.hibernate.ddl-auto=update
 | 任务 | 说明 |
 |------|------|
 | 环境搭建 | Spring Boot项目初始化、依赖配置 |
-| 数据库设计 | 设计数据库表结构、实体类 |
+| 数据库设计 | 设计数据库表结构、实体类（含关注、积分、足迹表） |
 | 用户认证 | JWT认证、注册登录接口 |
 | 安全配置 | Spring Security配置、权限控制 |
+| 用户扩展 | 积分、语言字段，关注/积分/足迹实体类 |
 
 ### 第2周：路线规划核心
 
@@ -944,6 +1208,7 @@ spring.jpa.hibernate.ddl-auto=update
 | POI管理 | POI增删改查、入口坐标获取 |
 | 路线规划 | 高德API集成、路线可视化数据 |
 | 状态管理 | 路线状态流转、确认/开始/结束 |
+| 首页聚合 | 按状态分组查询路线（已结束/编辑中/进行中） |
 
 ### 第3周：游记编辑
 
@@ -953,6 +1218,7 @@ spring.jpa.hibernate.ddl-auto=update
 | 游记编辑 | 文字编辑、图片上传、Pin点详情 |
 | 草稿保存 | 自动保存机制 |
 | 游记发布 | 发布功能、状态管理 |
+| 浏览足迹 | 记录浏览历史、足迹回溯 |
 
 ### 第4周：社区功能
 
@@ -960,5 +1226,7 @@ spring.jpa.hibernate.ddl-auto=update
 |------|------|
 | 社区浏览 | 游记列表、瀑布流数据 |
 | 互动功能 | 点赞、收藏、复制路线、收藏Pin点 |
-| 个人中心 | 用户主页、收藏列表 |
+| 关注系统 | 关注/取关、关注列表、粉丝列表 |
+| 积分系统 | 签到、积分获取、积分兑换 |
+| 个人中心 | 用户主页、收藏列表、足迹管理 |
 | 测试优化 | Bug修复、性能优化、接口文档 |

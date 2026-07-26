@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 class BottomNavBar extends StatelessWidget {
   final int currentIndex;
   final Function(int) onTap;
+  final VoidCallback onAddTap;
 
   const BottomNavBar({
     super.key,
     required this.currentIndex,
     required this.onTap,
+    required this.onAddTap,
   });
 
   @override
@@ -72,7 +74,7 @@ class BottomNavBar extends StatelessWidget {
 
   Widget _buildAddButton() {
     return GestureDetector(
-      onTap: () => onTap(2),
+      onTap: onAddTap,
       child: Container(
         width: 48,
         height: 48,

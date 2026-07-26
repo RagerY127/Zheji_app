@@ -13,48 +13,40 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/points")
-@PreAuthorize("isAuthenticated()")
 public class PointController {
-    
+
     @Autowired
     private PointService pointService;
-    
-    @GetMapping
-    public ResponseEntity<ApiResponse<Map<String, Integer>>> getUserPoints(
+
+    @GetMapping("/balance")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> getBalance(
             @RequestAttribute("userId") Long userId) {
-        Integer points = pointService.getUserPoints(userId);
-        Map<String, Integer> data = new HashMap<>();
-        data.put("points", points);
-        return ResponseEntity.ok(ApiResponse.success(data));
+        int points = pointService.getUserPoints(userId);
+        return ResponseEntity.ok(ApiResponse.success(Map.of("points", points)));
     }
-    
-    @GetMapping("/transactions")
-    public ResponseEntity<ApiResponse<Page<PointTransactionDTO>>> getTransactions(
+
+    @GetMapping("/history")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<ApiResponse<Page<PointTransactionDTO>>> getHistory(
             @RequestAttribute("userId") Long userId,
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
+            @RequestParam(defaultValue = "20") int size) {
         Pageable pageable = PageRequest.of(page, size);
-        Page<PointTransactionDTO> transactions = pointService.getTransactionHistory(userId, pageable);
-        return ResponseEntity.ok(ApiResponse.success(transactions));
+        Page<PointTransactionDTO> history = pointService.getTransactionHistory(userId, pageable);
+        return ResponseEntity.ok(ApiResponse.success(history));
     }
-    
+
     @PostMapping("/exchange")
-    public ResponseEntity<ApiResponse<Void>> exchangePoints(
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<ApiResponse<PointTransactionDTO>> exchangePoints(
             @RequestAttribute("userId") Long userId,
             @Valid @RequestBody PointExchangeRequest request) {
-        pointService.exchangePoints(userId, request.getCost(), request.getItem());
-        return ResponseEntity.ok(ApiResponse.success("兑换成功", null));
-    }
-    
-    @PostMapping("/checkin")
-    public ResponseEntity<ApiResponse<Void>> dailyCheckin(
-            @RequestAttribute("userId") Long userId) {
-        pointService.dailyCheckin(userId);
-        return ResponseEntity.ok(ApiResponse.success("签到成功", null));
+        PointTransactionDTO transaction = pointService.exchangePoints(userId, request);
+        return ResponseEntity.ok(ApiResponse.success("兑换成功", transaction));
     }
 }

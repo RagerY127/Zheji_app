@@ -1,73 +1,86 @@
 package com.travel.planner.controller;
 
+import com.travel.planner.dto.request.FollowRequest;
 import com.travel.planner.dto.response.ApiResponse;
 import com.travel.planner.dto.response.FollowDTO;
 import com.travel.planner.service.FollowService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/follows")
-@PreAuthorize("isAuthenticated()")
 public class FollowController {
-    
+
     @Autowired
     private FollowService followService;
-    
-    @PostMapping("/{followingId}")
-    public ResponseEntity<ApiResponse<Void>> followUser(
+
+    @PostMapping
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<ApiResponse<FollowDTO>> followUser(
             @RequestAttribute("userId") Long userId,
-            @PathVariable Long followingId) {
-        followService.followUser(userId, followingId);
-        return ResponseEntity.ok(ApiResponse.success("关注成功", null));
+            @Valid @RequestBody FollowRequest request) {
+        FollowDTO follow = followService.followUser(userId, request.getFollowingId());
+        return ResponseEntity.ok(ApiResponse.success("关注成功", follow));
     }
-    
+
     @DeleteMapping("/{followingId}")
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<ApiResponse<Void>> unfollowUser(
             @RequestAttribute("userId") Long userId,
             @PathVariable Long followingId) {
         followService.unfollowUser(userId, followingId);
         return ResponseEntity.ok(ApiResponse.success("取消关注成功", null));
     }
-    
-    @GetMapping("/following")
-    public ResponseEntity<ApiResponse<List<FollowDTO>>> getFollowingList(
-            @RequestAttribute("userId") Long userId) {
-        List<FollowDTO> list = followService.getFollowingList(userId);
-        return ResponseEntity.ok(ApiResponse.success(list));
+
+    @GetMapping("/followers/{userId}")
+    public ResponseEntity<ApiResponse<List<FollowDTO>>> getFollowers(@PathVariable Long userId) {
+        List<FollowDTO> followers = followService.getFollowers(userId);
+        return ResponseEntity.ok(ApiResponse.success(followers));
     }
-    
-    @GetMapping("/followers")
-    public ResponseEntity<ApiResponse<List<FollowDTO>>> getFollowerList(
-            @RequestAttribute("userId") Long userId) {
-        List<FollowDTO> list = followService.getFollowerList(userId);
-        return ResponseEntity.ok(ApiResponse.success(list));
+
+    @GetMapping("/following/{userId}")
+    public ResponseEntity<ApiResponse<List<FollowDTO>>> getFollowing(@PathVariable Long userId) {
+        List<FollowDTO> following = followService.getFollowing(userId);
+        return ResponseEntity.ok(ApiResponse.success(following));
     }
-    
-    @GetMapping("/check/{targetUserId}")
-    public ResponseEntity<ApiResponse<Map<String, Boolean>>> checkFollow(
+
+    @GetMapping("/check/{followingId}")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<ApiResponse<Boolean>> isFollowing(
             @RequestAttribute("userId") Long userId,
-            @PathVariable Long targetUserId) {
-        boolean isFollowing = followService.isFollowing(userId, targetUserId);
-        Map<String, Boolean> data = new HashMap<>();
-        data.put("isFollowing", isFollowing);
-        return ResponseEntity.ok(ApiResponse.success(data));
+            @PathVariable Long followingId) {
+        boolean isFollowing = followService.isFollowing(userId, followingId);
+        return ResponseEntity.ok(ApiResponse.success(isFollowing));
     }
-    
+
     @GetMapping("/count/{userId}")
-    public ResponseEntity<ApiResponse<Map<String, Long>>> getFollowCount(@PathVariable Long userId) {
-        long followingCount = followService.getFollowingCount(userId);
+    public ResponseEntity<ApiResponse<FollowCountResponse>> getFollowCount(@PathVariable Long userId) {
         long followerCount = followService.getFollowerCount(userId);
-        
-        Map<String, Long> data = new HashMap<>();
-        data.put("followingCount", followingCount);
-        data.put("followerCount", followerCount);
-        return ResponseEntity.ok(ApiResponse.success(data));
+        long followingCount = followService.getFollowingCount(userId);
+        FollowCountResponse response = new FollowCountResponse(followerCount, followingCount);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
+
+    public static class FollowCountResponse {
+        private long followerCount;
+        private long followingCount;
+
+        public FollowCountResponse(long followerCount, long followingCount) {
+            this.followerCount = followerCount;
+            this.followingCount = followingCount;
+        }
+
+        public long getFollowerCount() {
+            return followerCount;
+        }
+
+        public long getFollowingCount() {
+            return followingCount;
+        }
     }
 }

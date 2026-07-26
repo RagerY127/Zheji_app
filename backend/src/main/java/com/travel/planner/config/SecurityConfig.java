@@ -36,6 +36,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/api/journals").permitAll()
                 .requestMatchers("/api/journals/{id}").permitAll()
+                .requestMatchers("/api/attractions/**").permitAll()
                 .requestMatchers("/h2-console/**").permitAll()
                 .anyRequest().authenticated()
             )

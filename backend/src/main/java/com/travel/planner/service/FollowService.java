@@ -9,68 +9,79 @@ import com.travel.planner.repository.FollowRepository;
 import com.travel.planner.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
 public class FollowService {
-    
+
     @Autowired
     private FollowRepository followRepository;
-    
+
     @Autowired
     private UserRepository userRepository;
-    
-    public void followUser(Long followerId, Long followingId) {
+
+    @Transactional
+    public FollowDTO followUser(Long followerId, Long followingId) {
         if (followerId.equals(followingId)) {
             throw new BusinessException("不能关注自己");
         }
-        
+
         User follower = userRepository.findById(followerId)
                 .orElseThrow(() -> new ResourceNotFoundException("用户不存在"));
+
         User following = userRepository.findById(followingId)
                 .orElseThrow(() -> new ResourceNotFoundException("被关注用户不存在"));
-        
+
         if (followRepository.existsByFollowerIdAndFollowingId(followerId, followingId)) {
-            throw new BusinessException("已关注该用户");
+            throw new BusinessException("已经关注该用户");
         }
-        
+
         Follow follow = new Follow();
         follow.setFollower(follower);
         follow.setFollowing(following);
-        followRepository.save(follow);
+
+        Follow saved = followRepository.save(follow);
+        return convertToDTO(saved);
     }
-    
+
+    @Transactional
     public void unfollowUser(Long followerId, Long followingId) {
         if (!followRepository.existsByFollowerIdAndFollowingId(followerId, followingId)) {
             throw new BusinessException("未关注该用户");
         }
+
         followRepository.deleteByFollowerIdAndFollowingId(followerId, followingId);
     }
-    
-    public List<FollowDTO> getFollowingList(Long userId) {
-        List<Follow> follows = followRepository.findByFollowerId(userId);
-        return follows.stream().map(this::convertToDTO).collect(Collectors.toList());
+
+    @Transactional(readOnly = true)
+    public List<FollowDTO> getFollowers(Long userId) {
+        return followRepository.findByFollowingId(userId).stream()
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
     }
-    
-    public List<FollowDTO> getFollowerList(Long userId) {
-        List<Follow> follows = followRepository.findByFollowingId(userId);
-        return follows.stream().map(this::convertToDTO).collect(Collectors.toList());
+
+    @Transactional(readOnly = true)
+    public List<FollowDTO> getFollowing(Long userId) {
+        return followRepository.findByFollowerId(userId).stream()
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
     }
-    
+
     public boolean isFollowing(Long followerId, Long followingId) {
         return followRepository.existsByFollowerIdAndFollowingId(followerId, followingId);
     }
-    
-    public long getFollowingCount(Long userId) {
-        return followRepository.countByFollowerId(userId);
-    }
-    
+
     public long getFollowerCount(Long userId) {
         return followRepository.countByFollowingId(userId);
     }
-    
+
+    public long getFollowingCount(Long userId) {
+        return followRepository.countByFollowerId(userId);
+    }
+
     private FollowDTO convertToDTO(Follow follow) {
         FollowDTO dto = new FollowDTO();
         dto.setId(follow.getId());

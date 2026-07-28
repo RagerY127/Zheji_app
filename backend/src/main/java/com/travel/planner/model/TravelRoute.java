@@ -47,6 +47,12 @@ public class TravelRoute {
     @Column(name = "photographer_id")
     private Long photographerId;
     
+    @Column(name = "is_official")
+    private Boolean isOfficial = false;
+    
+    @Column(name = "source_url", length = 500)
+    private String sourceUrl;
+    
     @Column(name = "created_at")
     private LocalDateTime createdAt;
     

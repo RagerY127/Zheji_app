@@ -47,6 +47,19 @@ public class AttractionController {
         return ResponseEntity.ok(ApiResponse.success(attractions));
     }
 
+    @GetMapping("/countries")
+    public ResponseEntity<ApiResponse<List<String>>> getCountries() {
+        List<String> countries = attractionService.getCountries();
+        return ResponseEntity.ok(ApiResponse.success(countries));
+    }
+
+    @GetMapping("/cities")
+    public ResponseEntity<ApiResponse<List<String>>> getCities(
+            @RequestParam String country) {
+        List<String> cities = attractionService.getCities(country);
+        return ResponseEntity.ok(ApiResponse.success(cities));
+    }
+
     @GetMapping("/districts")
     public ResponseEntity<ApiResponse<List<String>>> getDistricts(
             @RequestParam(defaultValue = "中国") String country,

@@ -9,6 +9,7 @@ C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\dto\response\Attract
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\model\Skin.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\dto\request\PointExchangeRequest.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\model\PointTransaction.java
+C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\dto\request\ContentImportRequest.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\model\Attraction.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\controller\InteractionController.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\dto\response\TravelJournalDTO.java
@@ -33,6 +34,7 @@ C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\dto\request\JournalU
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\service\BrowseHistoryService.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\repository\PhotographerRepository.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\repository\UserRepository.java
+C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\controller\ContentImportController.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\dto\response\UserDTO.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\service\FollowService.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\repository\PointTransactionRepository.java
@@ -53,6 +55,7 @@ C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\exception\GlobalExce
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\model\UserBrowseHistory.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\repository\JournalImageRepository.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\controller\BrowseController.java
+C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\service\ContentImportService.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\controller\AuthController.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\controller\FollowController.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\exception\BusinessException.java
@@ -68,6 +71,7 @@ C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\service\AuthService.
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\dto\request\RegisterRequest.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\controller\JournalController.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\repository\InteractionRepository.java
+C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\dto\response\ContentImportResponse.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\service\POIService.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\controller\POIController.java
 C:\Rager\zheji_app\backend\src\main\java\com\travel\planner\config\SecurityConfig.java

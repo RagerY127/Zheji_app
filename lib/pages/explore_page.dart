@@ -4,6 +4,7 @@ import 'package:geocoding/geocoding.dart';
 import '../widgets/explore_card.dart';
 import '../i18n/translations.dart';
 import '../models/post.dart';
+import '../providers/language_manager.dart';
 
 class ExplorePage extends StatefulWidget {
   const ExplorePage({super.key});
@@ -13,7 +14,7 @@ class ExplorePage extends StatefulWidget {
 }
 
 class _ExplorePageState extends State<ExplorePage> {
-  String _lang = 'cn';
+  String get _lang => LanguageManager.instance.lang;
   String _location = '定位中...';
   final TextEditingController _searchController = TextEditingController();
   List<Post> _searchResults = [];
@@ -813,8 +814,8 @@ class _ExplorePageState extends State<ExplorePage> {
                     ),
                   ),
                   onTap: () {
+                    LanguageManager.instance.setLang(lang['code']!);
                     setState(() {
-                      _lang = lang['code']!;
                       // 语言切换时重新搜索
                       if (_isSearching) {
                         _doSearch(_searchController.text);

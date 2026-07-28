@@ -153,3 +153,15 @@ INSERT INTO skin (name, main_color, secondary_color, icon_pack, is_default) VALU
 ('暗夜模式', '#1A1A2E', '#16213E', 'dark', FALSE),
 ('海洋蓝', '#0077B6', '#90E0EF', 'ocean', FALSE),
 ('森林绿', '#2D6A4F', '#95D5B2', 'forest', FALSE);
+
+-- ==================== 重置自增序列 ====================
+ALTER TABLE travel_route ALTER COLUMN id RESTART WITH 7;
+ALTER TABLE poi ALTER COLUMN id RESTART WITH 13;
+ALTER TABLE route_segment ALTER COLUMN id RESTART WITH 9;
+ALTER TABLE travel_journal ALTER COLUMN id RESTART WITH 5;
+ALTER TABLE journal_image ALTER COLUMN id RESTART WITH 6;
+ALTER TABLE follow ALTER COLUMN id RESTART WITH 9;
+ALTER TABLE point_transaction ALTER COLUMN id RESTART WITH 18;
+ALTER TABLE user_browse_history ALTER COLUMN id RESTART WITH 12;
+ALTER TABLE interaction ALTER COLUMN id RESTART WITH 13;
+ALTER TABLE skin ALTER COLUMN id RESTART WITH 5;

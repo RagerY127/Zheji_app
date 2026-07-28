@@ -193,4 +193,58 @@ public class GaodeService {
         
         return R * c;
     }
+    
+    /**
+     * 地理编码：将地址转换为经纬度
+     * @param name 地点名称
+     * @param address 详细地址（可选）
+     * @return 包含latitude、longitude、address的Map
+     */
+    public Map<String, Object> geocode(String name, String address) {
+        try {
+            String query = address != null && !address.isEmpty() ? address : name;
+            
+            String response = webClient.get()
+                    .uri(uriBuilder -> uriBuilder
+                            .path("/geocode/geo")
+                            .queryParam("key", webServiceKey)
+                            .queryParam("address", query)
+                            .build())
+                    .retrieve()
+                    .bodyToMono(String.class)
+                    .block();
+            
+            JsonNode jsonNode = objectMapper.readTree(response);
+            
+            if ("1".equals(jsonNode.get("status").asText())) {
+                JsonNode geocodes = jsonNode.get("geocodes");
+                if (geocodes != null && !geocodes.isEmpty()) {
+                    JsonNode geocode = geocodes.get(0);
+                    String location = geocode.get("location").asText();
+                    String[] coords = location.split(",");
+                    
+                    Map<String, Object> result = new HashMap<>();
+                    result.put("longitude", Double.parseDouble(coords[0]));
+                    result.put("latitude", Double.parseDouble(coords[1]));
+                    result.put("address", geocode.has("formatted_address") 
+                            ? geocode.get("formatted_address").asText() : address);
+                    return result;
+                }
+            }
+            
+            logger.warn("高德地理编码失败: {}", jsonNode.get("info").asText());
+            return createEmptyGeocode(name, address);
+        } catch (Exception e) {
+            logger.error("地理编码失败: {}", e.getMessage());
+            return createEmptyGeocode(name, address);
+        }
+    }
+    
+    private Map<String, Object> createEmptyGeocode(String name, String address) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("latitude", null);
+        result.put("longitude", null);
+        result.put("address", address != null ? address : name);
+        return result;
+    }
 }

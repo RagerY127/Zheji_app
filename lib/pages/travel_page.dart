@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../widgets/travel_ticket.dart';
 import '../i18n/translations.dart';
+import '../providers/language_manager.dart';
 
 class TravelPage extends StatefulWidget {
   const TravelPage({super.key});
@@ -10,7 +11,7 @@ class TravelPage extends StatefulWidget {
 }
 
 class _TravelPageState extends State<TravelPage> {
-  String _lang = 'cn';
+  String get _lang => LanguageManager.instance.lang;
 
   String t(String key) => AppTranslations.get(key, _lang);
 
@@ -152,9 +153,8 @@ class _TravelPageState extends State<TravelPage> {
                     ),
                   ),
                   onTap: () {
-                    setState(() {
-                      _lang = lang['code']!;
-                    });
+                    LanguageManager.instance.setLang(lang['code']!);
+                    setState(() {});
                     Navigator.pop(ctx);
                   },
                 ),

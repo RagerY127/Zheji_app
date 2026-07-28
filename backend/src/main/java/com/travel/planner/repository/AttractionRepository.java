@@ -33,7 +33,15 @@ public interface AttractionRepository extends JpaRepository<Attraction, Long> {
             @Param("keyword") String keyword,
             Pageable pageable);
     
-    List<String> findDistinctDistrictByCountryAndCity(String country, String city);
-    
-    List<String> findDistinctCategoryByCountryAndCity(String country, String city);
+    @Query("SELECT DISTINCT a.country FROM Attraction a")
+    List<String> findDistinctCountry();
+
+    @Query("SELECT DISTINCT a.city FROM Attraction a WHERE a.country = :country")
+    List<String> findDistinctCityByCountry(@Param("country") String country);
+
+    @Query("SELECT DISTINCT a.district FROM Attraction a WHERE a.country = :country AND a.city = :city")
+    List<String> findDistinctDistrictByCountryAndCity(@Param("country") String country, @Param("city") String city);
+
+    @Query("SELECT DISTINCT a.category FROM Attraction a WHERE a.country = :country AND a.city = :city")
+    List<String> findDistinctCategoryByCountryAndCity(@Param("country") String country, @Param("city") String city);
 }

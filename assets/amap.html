@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>高德地图</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; padding: 0; }
+    #map-container { width: 100%; height: 100%; }
+    .marker-pin {
+      position: relative;
+      width: 30px;
+      height: 42px;
+      transform: translate(-50%, -100%);
+      cursor: pointer;
+    }
+    .marker-pin img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .marker-pin.selected {
+      filter: drop-shadow(0 0 8px rgba(255, 87, 34, 0.8));
+    }
+  </style>
+  <script>
+    window._AMapSecurityConfig = {
+      securityJsCode: '9b7b510eb67cc0b8becb99ba3c6bf8e8'
+    };
+  </script>
+</head>
+<body>
+  <div id="map-container"></div>
+  <script src="https://webapi.amap.com/maps?v=2.0&key=092e5da1ad49007eb88514da1beb36cc"></script>
+  <script>
+    var map = null;
+    var markers = [];
+    var attractions = [];
+    var selectedId = null;
+    var pinImageUrl = null;
+
+    window.initMap = function(longitude, latitude, atts, selId, pinImgUrl) {
+      attractions = atts || [];
+      selectedId = selId;
+      pinImageUrl = pinImgUrl;
+      
+      try {
+        if (map) {
+          map.destroy();
+        }
+        
+        map = new AMap.Map('map-container', {
+          zoom: 11,
+          center: [longitude, latitude],
+          viewMode: '2D'
+        });
+        
+        addMarkers();
+        
+        if (selectedId !== null && selectedId !== undefined) {
+          selectMarker(selectedId);
+        }
+        
+        if (window.onMapReady) {
+          window.onMapReady.postMessage('ready');
+        }
+      } catch (e) {
+        console.error('Map init error:', e);
+        if (window.onMapError) {
+          window.onMapError.postMessage(e.message || 'Unknown error');
+        }
+      }
+    };
+    
+    function addMarkers() {
+      markers.forEach(m => m.setMap(null));
+      markers = [];
+      
+      if (attractions.length === 0) return;
+      
+      attractions.forEach(function(a) {
+        var markerContent = createMarkerContent(a.id === selectedId);
+        
+        var markerOptions = {
+          position: [a.longitude, a.latitude],
+          title: a.name,
+          extData: a.id
+        };
+        
+        if (pinImageUrl) {
+          markerOptions.content = markerContent;
+          markerOptions.offset = new AMap.Pixel(0, 0);
+        } else {
+          markerOptions.content = markerContent;
+          markerOptions.offset = new AMap.Pixel(-13, -30);
+        }
+        
+        var marker = new AMap.Marker(markerOptions);
+        
+        marker.setMap(map);
+        markers.push(marker);
+        
+        marker.on('click', function() {
+          selectedId = a.id;
+          updateMarkerStyles();
+          if (window.onMarkerClick) {
+            window.onMarkerClick.postMessage(a.id.toString());
+          }
+        });
+      });
+      
+      if (markers.length > 0) {
+        map.setFitView(markers, false, [60, 60, 60, 60]);
+      }
+    }
+    
+    function createMarkerContent(isSelected) {
+      if (pinImageUrl) {
+        var div = document.createElement('div');
+        div.className = 'marker-pin' + (isSelected ? ' selected' : '');
+        var img = document.createElement('img');
+        img.src = pinImageUrl;
+        img.alt = '';
+        div.appendChild(img);
+        return div;
+      } else {
+        var div = document.createElement('div');
+        div.style.cssText = 'background: ' + (isSelected ? '#ff5722' : '#4a90e2') + 
+                            '; color: white; padding: 4px 8px; border-radius: 4px; ' +
+                            'font-size: 12px; font-family: SimHei, sans-serif; ' +
+                            'box-shadow: 0 2px 6px rgba(0,0,0,0.3);';
+        div.innerHTML = '📍';
+        return div;
+      }
+    }
+    
+    function updateMarkerStyles() {
+      markers.forEach(function(m) {
+        var isSelected = m.getExtData() === selectedId;
+        m.setContent(createMarkerContent(isSelected));
+      });
+    }
+    
+    window.updateSelectedMarker = function(id) {
+      selectedId = id;
+      updateMarkerStyles();
+      var attraction = attractions.find(function(a) { return a.id === id; });
+      if (attraction) {
+        map.setZoomAndCenter(15, [attraction.longitude, attraction.latitude]);
+      }
+    };
+    
+    window.selectMarker = function(id) {
+      selectedId = id;
+      updateMarkerStyles();
+      var attraction = attractions.find(function(a) { return a.id === id; });
+      if (attraction) {
+        map.setZoomAndCenter(15, [attraction.longitude, attraction.latitude]);
+      }
+    };
+  </script>
+</body>
+</html>

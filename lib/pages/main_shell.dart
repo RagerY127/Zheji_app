@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../widgets/bottom_nav_bar.dart';
 import 'travel_page.dart';
 import 'explore_page.dart';
+import 'import_page.dart';
+import 'create_trip_page.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -81,6 +83,22 @@ class _MainShellState extends State<MainShell> with TickerProviderStateMixin {
     }
   }
 
+  void _onImport() {
+    _dismissActions();
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const ImportPage()),
+    );
+  }
+
+  void _onCreate() {
+    _dismissActions();
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const CreateTripPage()),
+    );
+  }
+
   void _switchPage(int index) {
     if (index == _selectedIndex) return;
     _prevIndex = _selectedIndex;
@@ -153,9 +171,9 @@ class _MainShellState extends State<MainShell> with TickerProviderStateMixin {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        _buildActionCard('导入'),
+                        _buildActionCard('导入', _onImport),
                         const SizedBox(height: 12),
-                        _buildActionCard('创建'),
+                        _buildActionCard('创建', _onCreate),
                       ],
                     ),
                   ),
@@ -175,9 +193,9 @@ class _MainShellState extends State<MainShell> with TickerProviderStateMixin {
     );
   }
 
-  Widget _buildActionCard(String label) {
+  Widget _buildActionCard(String label, VoidCallback onTap) {
     return GestureDetector(
-      onTap: _dismissActions,
+      onTap: onTap,
       child: Container(
         width: 120,
         padding: const EdgeInsets.symmetric(vertical: 14),

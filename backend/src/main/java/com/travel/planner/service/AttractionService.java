@@ -38,6 +38,14 @@ public class AttractionService {
                 .toList();
     }
 
+    public List<String> getCountries() {
+        return attractionRepository.findDistinctCountry();
+    }
+
+    public List<String> getCities(String country) {
+        return attractionRepository.findDistinctCityByCountry(country);
+    }
+
     public List<String> getDistricts(String country, String city) {
         return attractionRepository.findDistinctDistrictByCountryAndCity(country, city);
     }

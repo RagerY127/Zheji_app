@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +16,8 @@ class AMapPlatformWidget extends StatefulWidget {
   final String pinImageBase64;
   final bool isTripMode;
   final List<Map<String, dynamic>>? routeSegments;
+  final List<int>? dayAssignments;
+  final int? selectedDay; // null = 总览显示全部
 
   const AMapPlatformWidget({
     super.key,
@@ -26,6 +29,8 @@ class AMapPlatformWidget extends StatefulWidget {
     this.pinImageBase64 = '',
     this.isTripMode = false,
     this.routeSegments,
+    this.dayAssignments,
+    this.selectedDay,
   });
 
   @override
@@ -37,6 +42,8 @@ class _AMapPlatformWidgetState extends State<AMapPlatformWidget> {
   WebviewController? _windowsController;
   bool _isLoading = true;
   String? _errorMessage;
+  bool _reloadScheduled = false;
+  Timer? _reloadTimer;
 
   @override
   void initState() {
@@ -45,6 +52,70 @@ class _AMapPlatformWidgetState extends State<AMapPlatformWidget> {
       _initWindowsWebView();
     } else {
       _initMobileWebView();
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant AMapPlatformWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Check if attractions or routeSegments changed
+    final attractionsChanged =
+        oldWidget.attractions.length != widget.attractions.length ||
+        !List.generate(
+          oldWidget.attractions.length,
+          (i) =>
+              oldWidget.attractions[i].id == widget.attractions[i].id &&
+              oldWidget.attractions[i].latitude ==
+                  widget.attractions[i].latitude &&
+              oldWidget.attractions[i].longitude ==
+                  widget.attractions[i].longitude,
+        ).every((e) => e);
+    final routeChanged = !_mapsEqual(
+      oldWidget.routeSegments,
+      widget.routeSegments,
+    );
+    final dayChanged = oldWidget.selectedDay != widget.selectedDay;
+
+    if (attractionsChanged || routeChanged || dayChanged) {
+      debugPrint(
+        'Map: data changed, scheduling reload (attractions=${widget.attractions.length}, routeChanged=$routeChanged, dayChanged=$dayChanged)',
+      );
+      _scheduleReload();
+    }
+  }
+
+  void _scheduleReload() {
+    // 取消之前的定时器，实现防抖
+    _reloadTimer?.cancel();
+    _reloadTimer = Timer(const Duration(milliseconds: 300), () {
+      if (mounted) {
+        _reloadMap();
+      }
+    });
+  }
+
+  bool _mapsEqual(
+    List<Map<String, dynamic>>? a,
+    List<Map<String, dynamic>>? b,
+  ) {
+    if (a == null && b == null) return true;
+    if (a == null || b == null) return false;
+    if (a.length != b.length) return false;
+    for (int i = 0; i < a.length; i++) {
+      if (a[i]['distance'] != b[i]['distance'] ||
+          a[i]['duration'] != b[i]['duration'])
+        return false;
+    }
+    return true;
+  }
+
+  Future<void> _reloadMap() async {
+    final htmlContent = _buildMapHtml();
+    if (defaultTargetPlatform == TargetPlatform.windows &&
+        _windowsController != null) {
+      await _windowsController!.loadStringContent(htmlContent);
+    } else if (_mobileController != null) {
+      await _mobileController!.loadHtmlString(htmlContent);
     }
   }
 
@@ -128,6 +199,14 @@ class _AMapPlatformWidgetState extends State<AMapPlatformWidget> {
         ? '"data:image/png;base64,${widget.pinImageBase64}"'
         : 'null';
 
+    // Pass day assignments to JS
+    final dayAssignmentsJson = widget.dayAssignments != null
+        ? jsonEncode(widget.dayAssignments)
+        : 'null';
+    final selectedDayJson = widget.selectedDay == null
+        ? 'null'
+        : '${widget.selectedDay}';
+
     return '''
 <!DOCTYPE html>
 <html>
@@ -161,17 +240,25 @@ class _AMapPlatformWidgetState extends State<AMapPlatformWidget> {
   <script>
     window._AMapSecurityConfig = { securityJsCode: '9b7b510eb67cc0b8becb99ba3c6bf8e8' };
   </script>
-  <script src="https://webapi.amap.com/maps?v=2.0&key=092e5da1ad49007eb88514da1beb36cc"></script>
+  <script src="https://webapi.amap.com/maps?v=2.0&key=092e5da1ad49007eb88514da1beb36cc&plugin=AMap.Driving"></script>
 </head>
 <body>
   <div id="map"></div>
   <script>
-    var map, markers=[], polylines=[], distanceLabels=[];
+    var map, markers=[], drivingRoutes=[], distanceLabels=[];
     var attractions = $markersJson;
     var selectedId = $selectedId;
     var pinImageUrl = $pinImageStr;
     var isTripMode = ${widget.isTripMode};
+    var dayAssignments = $dayAssignmentsJson;
+    var selectedDay = $selectedDayJson; // null = 全部显示
     var dayColors = ['#4A90E2','#E24A4A','#4AE24A','#E2A04A','#A04AE2','#4AE2E2'];
+
+    function isVisible(day) {
+      // selectedDay === null: 总览，显示全部
+      // selectedDay !== null: 只显示当天
+      return selectedDay === null || day === selectedDay;
+    }
 
     function init() {
       map = new AMap.Map('map', {
@@ -179,7 +266,7 @@ class _AMapPlatformWidgetState extends State<AMapPlatformWidget> {
         center: [${widget.initialLongitude}, ${widget.initialLatitude}],
         viewMode: '2D'
       });
-      if (isTripMode) { addTripMarkers(); drawRouteLines(); }
+      if (isTripMode) { addTripMarkers(); drawDrivingRoutes(); }
       else { addMarkers(); }
       if (selectedId !== null) selectMarker(selectedId);
     }
@@ -196,7 +283,7 @@ class _AMapPlatformWidgetState extends State<AMapPlatformWidget> {
           div.appendChild(img);
         } else {
           div.style.cssText = 'background:'+(a.id===selectedId?'#ff5722':'#4a90e2')+';color:white;padding:4px 8px;border-radius:4px;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,0.3);';
-          div.innerHTML = '📍';
+          div.innerHTML = '';
         }
         var marker = new AMap.Marker({position:[a.longitude,a.latitude],content:div,offset:new AMap.Pixel(0,0)});
         marker.setMap(map);
@@ -217,15 +304,22 @@ class _AMapPlatformWidgetState extends State<AMapPlatformWidget> {
     function addTripMarkers() {
       markers.forEach(m => m.setMap(null));
       markers = [];
+      var visibleMarkers = [];
+      var dayCounters = {};
       attractions.forEach(function(a, i) {
-        var color = dayColors[Math.floor(i/3) % dayColors.length];
+        var day = dayAssignments ? dayAssignments[i] : 0;
+        if (!isVisible(day)) return; // 过滤非选中日期的标记
+        if (!dayCounters[day]) dayCounters[day] = 0;
+        dayCounters[day]++;
+        var color = dayColors[day % dayColors.length];
         var div = document.createElement('div');
         div.className = 'marker-number';
         div.style.backgroundColor = color;
-        div.textContent = i + 1;
+        div.textContent = dayCounters[day];
         var marker = new AMap.Marker({position:[a.longitude,a.latitude],content:div,offset:new AMap.Pixel(-14,-14)});
         marker.setMap(map);
         markers.push(marker);
+        visibleMarkers.push(marker);
         marker.on('click', function() {
           if (window.Flutter) {
             window.Flutter.postMessage(JSON.stringify({type:'marker_click',id:a.id}));
@@ -234,32 +328,77 @@ class _AMapPlatformWidgetState extends State<AMapPlatformWidget> {
           }
         });
       });
-      if (markers.length > 0) map.setFitView(markers, false, [60,60,60,60]);
+      if (visibleMarkers.length > 0) map.setFitView(visibleMarkers, false, [60,60,60,60]);
     }
 
-    function drawRouteLines() {
-      polylines.forEach(p => p.setMap(null));
-      polylines = [];
+    function drawDrivingRoutes() {
+      drivingRoutes.forEach(r => r.setMap(null));
+      drivingRoutes = [];
       distanceLabels.forEach(l => l.setMap(null));
       distanceLabels = [];
       if (attractions.length < 2) return;
+
+      // Collect same-day pairs (and filtered by selectedDay)
+      var pairs = [];
       for (var i = 0; i < attractions.length - 1; i++) {
-        var from = attractions[i], to = attractions[i+1];
-        var color = dayColors[Math.floor(i/3) % dayColors.length];
-        var polyline = new AMap.Polyline({
-          path: [[from.longitude,from.latitude],[to.longitude,to.latitude]],
-          strokeColor: color, strokeWeight: 3, strokeOpacity: 0.8
-        });
-        polyline.setMap(map);
-        polylines.push(polyline);
-        var midLng = (from.longitude+to.longitude)/2, midLat = (from.latitude+to.latitude)/2;
-        var labelDiv = document.createElement('div');
-        labelDiv.className = 'distance-label';
-        labelDiv.textContent = '...';
-        var label = new AMap.Marker({position:[midLng,midLat],content:labelDiv,offset:new AMap.Pixel(-20,-10),zIndex:100});
-        label.setMap(map);
-        distanceLabels.push(label);
+        var fromDay = dayAssignments ? dayAssignments[i] : 0;
+        var toDay = dayAssignments ? dayAssignments[i+1] : 0;
+        if (fromDay !== toDay) continue;
+        if (!isVisible(fromDay)) continue; // 过滤非选中日期的路线
+        pairs.push({from: attractions[i], to: attractions[i+1], day: fromDay});
       }
+
+      if (pairs.length === 0) return;
+
+      var driving = new AMap.Driving({
+        map: map,
+        hideMarkers: true,
+        autoFitView: false,
+        policy: AMap.DrivingPolicy.LEAST_TIME
+      });
+
+      var completed = 0;
+      pairs.forEach(function(pair, idx) {
+        var color = dayColors[pair.day % dayColors.length];
+        driving.search(
+          new AMap.LngLat(pair.from.longitude, pair.from.latitude),
+          new AMap.LngLat(pair.to.longitude, pair.to.latitude),
+          function(status, result) {
+            if (status === 'complete' && result.routes && result.routes.length > 0) {
+              var route = result.routes[0];
+              var path = [];
+              route.steps.forEach(function(step) {
+                step.path.forEach(function(p) { path.push([p.lng, p.lat]); });
+              });
+              var polyline = new AMap.Polyline({
+                path: path,
+                strokeColor: color,
+                strokeWeight: 5,
+                strokeOpacity: 0.8,
+                lineJoin: 'round',
+                lineCap: 'round'
+              });
+              polyline.setMap(map);
+              drivingRoutes.push(polyline);
+
+              var midLng = (pair.from.longitude+pair.to.longitude)/2;
+              var midLat = (pair.from.latitude+pair.to.latitude)/2;
+              var km = (route.distance/1000).toFixed(1);
+              var min = Math.ceil(route.time/60);
+              var div = document.createElement('div');
+              div.className = 'distance-label';
+              div.textContent = km+'km · '+min+'min';
+              var label = new AMap.Marker({position:[midLng,midLat],content:div,offset:new AMap.Pixel(-30,-10),zIndex:100});
+              label.setMap(map);
+              distanceLabels.push(label);
+            }
+            completed++;
+            if (completed === pairs.length && markers.length > 0) {
+              map.setFitView(markers, false, [60,60,60,60]);
+            }
+          }
+        );
+      });
     }
 
     function updateMarkerStyles() {
@@ -278,6 +417,9 @@ class _AMapPlatformWidgetState extends State<AMapPlatformWidget> {
         distanceLabels.forEach(l => l.setMap(null));
         distanceLabels = [];
         for (var i = 0; i < segments.length && i < attractions.length - 1; i++) {
+          var fromDay = dayAssignments ? dayAssignments[i] : 0;
+          var toDay = dayAssignments ? dayAssignments[i+1] : 0;
+          if (fromDay !== toDay) continue;
           var from = attractions[i], to = attractions[i+1];
           var midLng = (from.longitude+to.longitude)/2, midLat = (from.latitude+to.latitude)/2;
           var km = (segments[i].distance/1000).toFixed(1);
@@ -317,6 +459,7 @@ class _AMapPlatformWidgetState extends State<AMapPlatformWidget> {
 
   @override
   void dispose() {
+    _reloadTimer?.cancel();
     _windowsController?.dispose();
     super.dispose();
   }

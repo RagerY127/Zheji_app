@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import '../i18n/translations.dart';
 import '../providers/language_manager.dart';
@@ -33,6 +34,8 @@ class _TripConfirmationPageState extends State<TripConfirmationPage>
   final Map<int, bool> _expandedDays = {};
   List<Map<String, dynamic>>? _routeSegments;
   bool _isLoadingRoute = false;
+  bool _useLocalDistance = false;
+  int? _selectedDay; // null = 总览，0..N = 第N天
 
   double _sheetHeight = 0.55;
   double _dragStartY = 0;
@@ -47,18 +50,52 @@ class _TripConfirmationPageState extends State<TripConfirmationPage>
   void initState() {
     super.initState();
     _attractions = List.from(widget.attractions);
-    _dayAssignments = List.filled(_attractions.length, 0);
+    _dayAssignments = List<int>.from(List.filled(_attractions.length, 0));
     for (int i = 0; i < _totalDays; i++) {
       _expandedDays[i] = true;
     }
     _tabController = TabController(length: _totalDays + 1, vsync: this);
+    _tabController.addListener(_onTabChanged);
+    _selectedDay = null; // 初始为总览
     _loadRouteData();
+  }
+
+  void _onTabChanged() {
+    if (_tabController.indexIsChanging) return;
+    setState(() {
+      // tab 0 = 总览，tab 1..N = 第0天..第N-1天
+      _selectedDay = _tabController.index == 0
+          ? null
+          : _tabController.index - 1;
+    });
   }
 
   @override
   void dispose() {
+    _tabController.removeListener(_onTabChanged);
     _tabController.dispose();
     super.dispose();
+  }
+
+  // Haversine distance in meters
+  double _haversineDistance(Attraction a, Attraction b) {
+    const r = 6371000.0;
+    final dLat = _toRad(b.latitude - a.latitude);
+    final dLon = _toRad(b.longitude - a.longitude);
+    final lat1 = _toRad(a.latitude);
+    final lat2 = _toRad(b.latitude);
+    final h =
+        sin(dLat / 2) * sin(dLat / 2) +
+        cos(lat1) * cos(lat2) * sin(dLon / 2) * sin(dLon / 2);
+    final c = 2 * atan2(sqrt(h), sqrt(1 - h));
+    return r * c;
+  }
+
+  double _toRad(double deg) => deg * pi / 180;
+
+  // Estimate driving duration from straight-line distance (assume ~30km/h avg)
+  int _estimateDurationSec(double distanceMeters) {
+    return (distanceMeters / 30000 * 3600).round();
   }
 
   Future<void> _loadRouteData() async {
@@ -77,42 +114,67 @@ class _TripConfirmationPageState extends State<TripConfirmationPage>
       debugPrint('Route: sending ${coordinates.length} coords');
       final result = await _apiService.planRoute(coordinates);
       debugPrint('Route: response=$result');
-      if (result['segments'] != null) {
+      if (result['segments'] != null &&
+          (result['segments'] as List).isNotEmpty) {
         final segments = (result['segments'] as List)
             .map((s) => Map<String, dynamic>.from(s as Map))
             .toList();
-        debugPrint('Route: ${segments.length} segments');
+        debugPrint('Route: ${segments.length} segments from API');
         if (mounted) {
           setState(() {
             _routeSegments = segments;
             _isLoadingRoute = false;
+            _useLocalDistance = false;
           });
         }
       } else {
-        debugPrint('Route: no segments in response');
-        if (mounted) setState(() => _isLoadingRoute = false);
+        debugPrint('Route: API returned no segments, using local calculation');
+        if (mounted) {
+          setState(() {
+            _routeSegments = _buildLocalSegments();
+            _isLoadingRoute = false;
+            _useLocalDistance = true;
+          });
+        }
       }
     } catch (e) {
-      debugPrint('Route error: $e');
+      debugPrint('Route error: $e, using local calculation');
       if (mounted) {
-        setState(() => _isLoadingRoute = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('路线规划失败: $e'),
-            duration: const Duration(seconds: 3),
-          ),
-        );
+        setState(() {
+          _routeSegments = _buildLocalSegments();
+          _isLoadingRoute = false;
+          _useLocalDistance = true;
+        });
       }
     }
   }
 
-  void _reorderAttraction(int draggedGlobalIdx, int targetGlobalIdx) {
-    if (draggedGlobalIdx == targetGlobalIdx) return;
+  List<Map<String, dynamic>> _buildLocalSegments() {
+    final segments = <Map<String, dynamic>>[];
+    for (int i = 0; i < _attractions.length - 1; i++) {
+      final dist = _haversineDistance(_attractions[i], _attractions[i + 1]);
+      // Multiply by 1.3 to approximate road distance vs straight line
+      final roadDist = dist * 1.3;
+      segments.add({
+        'distance': roadDist.round(),
+        'duration': _estimateDurationSec(roadDist),
+      });
+    }
+    return segments;
+  }
+
+  void _reorderAttraction(
+    int draggedGlobalIdx,
+    int targetGlobalIdx, {
+    int? forceDay,
+  }) {
+    if (draggedGlobalIdx == targetGlobalIdx && forceDay == null) return;
     setState(() {
       final item = _attractions.removeAt(draggedGlobalIdx);
       final day = _dayAssignments.removeAt(draggedGlobalIdx);
-      _attractions.insert(targetGlobalIdx, item);
-      _dayAssignments.insert(targetGlobalIdx, day);
+      final actualIdx = targetGlobalIdx.clamp(0, _attractions.length);
+      _attractions.insert(actualIdx, item);
+      _dayAssignments.insert(actualIdx, forceDay ?? day);
     });
     _loadRouteData();
   }
@@ -194,6 +256,8 @@ class _TripConfirmationPageState extends State<TripConfirmationPage>
               attractions: _attractions,
               isTripMode: true,
               routeSegments: _routeSegments,
+              dayAssignments: _dayAssignments,
+              selectedDay: _selectedDay,
               onAttractionSelected: (_) {},
             ),
           ),
@@ -279,55 +343,59 @@ class _TripConfirmationPageState extends State<TripConfirmationPage>
   }
 
   Widget _buildDraggableSheet() {
-    return GestureDetector(
-      onVerticalDragStart: (details) {
-        _dragStartY = details.globalPosition.dy;
-        _sheetStartFraction = _sheetHeight;
-      },
-      onVerticalDragUpdate: (details) {
-        final h = MediaQuery.of(context).size.height;
-        setState(
-          () => _sheetHeight =
-              (_sheetStartFraction +
-                      (_dragStartY - details.globalPosition.dy) / h)
-                  .clamp(0.3, 0.85),
-        );
-      },
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.1),
-              blurRadius: 10,
-              offset: const Offset(0, -3),
-            ),
-          ],
-        ),
-        child: Column(
-          children: [
-            Container(
-              margin: const EdgeInsets.only(top: 8),
-              width: 36,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(2),
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.1),
+            blurRadius: 10,
+            offset: const Offset(0, -3),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          // Sheet resize handle - only this area triggers resize
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onVerticalDragStart: (details) {
+              _dragStartY = details.globalPosition.dy;
+              _sheetStartFraction = _sheetHeight;
+            },
+            onVerticalDragUpdate: (details) {
+              final h = MediaQuery.of(context).size.height;
+              setState(
+                () => _sheetHeight =
+                    (_sheetStartFraction +
+                            (_dragStartY - details.globalPosition.dy) / h)
+                        .clamp(0.3, 0.85),
+              );
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              child: Container(
+                width: 36,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade300,
+                  borderRadius: BorderRadius.circular(2),
+                ),
               ),
             ),
-            _buildTabBar(),
-            Expanded(
-              child: TabBarView(
-                controller: _tabController,
-                children: [
-                  _buildOverviewTab(),
-                  ...List.generate(_totalDays, (i) => _buildDayTab(i)),
-                ],
-              ),
+          ),
+          _buildTabBar(),
+          Expanded(
+            child: TabBarView(
+              controller: _tabController,
+              children: [
+                _buildOverviewTab(),
+                ...List.generate(_totalDays, (i) => _buildDayTab(i)),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -442,7 +510,7 @@ class _TripConfirmationPageState extends State<TripConfirmationPage>
           ),
           if (isExpanded) ...[
             const Divider(height: 1, color: Color(0xFFF0F0F0)),
-            // Day-level drop zone for cross-day drag
+            // Cross-day drop zone - always visible minimum height to receive drops
             DragTarget<int>(
               onWillAcceptWithDetails: (details) =>
                   _dayAssignments[details.data] != dayIndex,
@@ -453,40 +521,54 @@ class _TripConfirmationPageState extends State<TripConfirmationPage>
                 _loadRouteData();
               },
               builder: (context, candidateData, rejectedData) {
-                if (candidateData.isEmpty) return const SizedBox.shrink();
+                final isTargeted = candidateData.isNotEmpty;
                 return Container(
                   margin: const EdgeInsets.symmetric(
                     horizontal: 12,
-                    vertical: 8,
+                    vertical: 4,
                   ),
+                  // Always has minimum height so drops can land here
+                  height: isTargeted ? null : 20,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: dayColor.withValues(alpha: 0.1),
+                    color: isTargeted
+                        ? dayColor.withValues(alpha: 0.1)
+                        : Colors.transparent,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: dayColor.withValues(alpha: 0.5),
-                      width: 2,
-                    ),
+                    border: isTargeted
+                        ? Border.all(
+                            color: dayColor.withValues(alpha: 0.5),
+                            width: 2,
+                          )
+                        : null,
                   ),
-                  child: Center(
-                    child: Text(
-                      '释放以添加到${_formatDate(date)}',
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: dayColor,
-                        fontFamily: 'SimHei',
-                      ),
-                    ),
-                  ),
+                  child: isTargeted
+                      ? Center(
+                          child: Text(
+                            '释放以添加到${_formatDate(date)}',
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: dayColor,
+                              fontFamily: 'SimHei',
+                            ),
+                          ),
+                        )
+                      : const SizedBox.shrink(),
                 );
               },
             ),
-            // Attraction cards
+            // Attraction cards with drag support
             for (
               int localIdx = 0;
               localIdx < dayAttractions.length;
               localIdx++
             ) ...[
+              // Insert zone before this card (for same-day reorder insertion)
+              _buildInsertZone(
+                dayIndex: dayIndex,
+                beforeGlobalIndex: dayGlobalIndices[localIdx],
+                dayColor: dayColor,
+              ),
               if (localIdx > 0)
                 _buildDistanceSegment(
                   dayGlobalIndices[localIdx - 1],
@@ -500,6 +582,13 @@ class _TripConfirmationPageState extends State<TripConfirmationPage>
                 dayColor: dayColor,
               ),
             ],
+            // Insert zone at the end (for same-day reorder insertion at end)
+            if (dayAttractions.isNotEmpty)
+              _buildInsertZone(
+                dayIndex: dayIndex,
+                beforeGlobalIndex: null,
+                dayColor: dayColor,
+              ),
             GestureDetector(
               onTap: () => _onAddMore(dayIndex),
               child: Padding(
@@ -540,85 +629,99 @@ class _TripConfirmationPageState extends State<TripConfirmationPage>
     required int localNumber,
     required Color dayColor,
   }) {
-    return LongPressDraggable<int>(
-      data: globalIndex,
-      feedback: Material(
-        elevation: 8,
-        child: Container(
-          width: 300,
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.2),
-                blurRadius: 8,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              Icon(Icons.drag_handle, color: dayColor, size: 24),
-              const SizedBox(width: 12),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: attraction.imageUrl.isNotEmpty
-                    ? Image.network(
-                        attraction.imageUrl,
-                        width: 60,
-                        height: 60,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => _placeholderImg(),
-                      )
-                    : _placeholderImg(),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  '$localNumber.${attraction.name}',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-      childWhenDragging: Opacity(
-        opacity: 0.3,
-        child: _buildAttractionCard(
-          attraction: attraction,
-          globalIndex: globalIndex,
-          localNumber: localNumber,
-          dayColor: dayColor,
-        ),
-      ),
-      child: DragTarget<int>(
-        onWillAcceptWithDetails: (details) => details.data != globalIndex,
-        onAcceptWithDetails: (details) {
-          _reorderAttraction(details.data, globalIndex);
-        },
-        builder: (context, candidateData, rejectedData) {
-          final isTargeted = candidateData.isNotEmpty;
-          return Container(
-            decoration: BoxDecoration(
-              border: isTargeted
-                  ? Border(top: BorderSide(color: dayColor, width: 3))
-                  : null,
-            ),
-            child: _buildAttractionCard(
-              attraction: attraction,
-              globalIndex: globalIndex,
-              localNumber: localNumber,
-              dayColor: dayColor,
-            ),
+    return _buildAttractionCard(
+      attraction: attraction,
+      globalIndex: globalIndex,
+      localNumber: localNumber,
+      dayColor: dayColor,
+      draggableGlobalIndex: globalIndex,
+    );
+  }
+
+  /// 插入区域：放在卡片之前/之后，用于接收拖放（同天排序+跨天移动）
+  Widget _buildInsertZone({
+    required int dayIndex,
+    required int? beforeGlobalIndex,
+    required Color dayColor,
+  }) {
+    return DragTarget<int>(
+      onWillAcceptWithDetails: (details) {
+        final draggedIdx = details.data;
+        // 不允许放在自己的位置
+        if (draggedIdx == beforeGlobalIndex) return false;
+        return true;
+      },
+      onAcceptWithDetails: (details) {
+        final draggedGlobalIdx = details.data;
+        final sameDay = _dayAssignments[draggedGlobalIdx] == dayIndex;
+
+        // 计算目标全局索引（在remove之前的原始索引）
+        int rawTargetIdx;
+        if (beforeGlobalIndex == null) {
+          // 放在该天末尾
+          final dayIndices = _getDayGlobalIndices(dayIndex);
+          if (dayIndices.isEmpty) {
+            // 该天没有景点，直接改日期
+            setState(() {
+              _dayAssignments[draggedGlobalIdx] = dayIndex;
+            });
+            _loadRouteData();
+            return;
+          }
+          rawTargetIdx = dayIndices.last + 1;
+        } else {
+          rawTargetIdx = beforeGlobalIndex;
+        }
+
+        // 根据 draggedIdx 与 rawTargetIdx 的相对位置，算出传给 _reorderAttraction 的 target
+        // 因为 remove(dragged) 会改变后续索引
+        int effectiveTarget;
+        if (draggedGlobalIdx < rawTargetIdx) {
+          effectiveTarget = rawTargetIdx - 1;
+        } else {
+          effectiveTarget = rawTargetIdx;
+        }
+
+        if (sameDay && draggedGlobalIdx == effectiveTarget) return;
+
+        if (sameDay) {
+          // 同天排序：只需要 reorder
+          _reorderAttraction(draggedGlobalIdx, effectiveTarget);
+        } else {
+          // 跨天：先 reorder，再把新位置的 day 设置成目标 day
+          _reorderAttraction(
+            draggedGlobalIdx,
+            effectiveTarget,
+            forceDay: dayIndex,
           );
-        },
-      ),
+        }
+      },
+      builder: (context, candidateData, rejectedData) {
+        final isTargeted = candidateData.isNotEmpty;
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          margin: const EdgeInsets.symmetric(horizontal: 12),
+          height: isTargeted ? 36 : 6,
+          decoration: BoxDecoration(
+            color: isTargeted
+                ? dayColor.withValues(alpha: 0.15)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(8),
+            border: isTargeted
+                ? Border.all(color: dayColor.withValues(alpha: 0.6), width: 2)
+                : null,
+          ),
+          child: isTargeted
+              ? Center(
+                  child: Icon(
+                    Icons.add_location_alt,
+                    color: dayColor,
+                    size: 18,
+                  ),
+                )
+              : null,
+        );
+      },
     );
   }
 
@@ -627,6 +730,7 @@ class _TripConfirmationPageState extends State<TripConfirmationPage>
     required int globalIndex,
     required int localNumber,
     required Color dayColor,
+    int? draggableGlobalIndex,
   }) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -645,7 +749,67 @@ class _TripConfirmationPageState extends State<TripConfirmationPage>
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.drag_handle, color: Colors.grey.shade400, size: 20),
+          // Only the drag handle icon is draggable - avoids ListView scroll conflict
+          if (draggableGlobalIndex != null)
+            LongPressDraggable<int>(
+              data: draggableGlobalIndex,
+              axis: Axis.vertical,
+              feedback: Material(
+                elevation: 8,
+                color: Colors.transparent,
+                child: Container(
+                  width: 320,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.3),
+                        blurRadius: 12,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.drag_handle, color: dayColor, size: 24),
+                      const SizedBox(width: 12),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: attraction.imageUrl.isNotEmpty
+                            ? Image.network(
+                                attraction.imageUrl,
+                                width: 60,
+                                height: 60,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => _placeholderImg(),
+                              )
+                            : _placeholderImg(),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          '$localNumber.${attraction.name}',
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              childWhenDragging: const SizedBox(width: 20, height: 20),
+              child: const Icon(
+                Icons.drag_handle,
+                color: Color(0xFF999999),
+                size: 20,
+              ),
+            )
+          else
+            const Icon(Icons.drag_handle, color: Color(0xFF999999), size: 20),
           const SizedBox(width: 4),
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
@@ -750,8 +914,10 @@ class _TripConfirmationPageState extends State<TripConfirmationPage>
         ),
       );
     }
-    final distanceKm = (segment['distance'] as num).toDouble() / 1000;
+    final distanceM = (segment['distance'] as num).toDouble();
+    final distanceKm = distanceM / 1000;
     final durationSec = (segment['duration'] as num).toInt();
+    final suffix = _useLocalDistance ? ' (直线估算)' : '';
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
       child: Row(
@@ -759,7 +925,7 @@ class _TripConfirmationPageState extends State<TripConfirmationPage>
           Icon(Icons.directions_car, size: 16, color: dayColor),
           const SizedBox(width: 6),
           Text(
-            '${distanceKm.toStringAsFixed(1)}km · ${_formatDuration(durationSec)}',
+            '${distanceKm.toStringAsFixed(1)}km · ${_formatDuration(durationSec)}$suffix',
             style: TextStyle(
               fontSize: 12,
               color: dayColor,
@@ -851,21 +1017,55 @@ class _TripConfirmationPageState extends State<TripConfirmationPage>
   }
 
   Future<void> _onAddMore(int dayIndex) async {
+    debugPrint('AddMore: pushing CityPickerPage, dayIndex=$dayIndex');
     final result = await Navigator.push<List<Attraction>>(
       context,
       MaterialPageRoute(
-        builder: (_) =>
-            CityPickerPage(onAttractionsSelected: (city, attractions) {}),
+        builder: (_) => CityPickerPage(
+          existingAttractions: _attractions,
+          onAttractionsSelected: (city, attractions) {},
+        ),
       ),
     );
-    if (result != null && result.isNotEmpty && mounted) {
-      setState(() {
-        for (final a in result) {
-          _attractions.add(a);
-          _dayAssignments.add(dayIndex);
+    debugPrint('AddMore: Navigator.push returned: $result');
+    if (result != null && result.isNotEmpty) {
+      debugPrint('AddMore: got ${result.length} attractions from navigator');
+      final existingIds = _attractions.map((a) => a.id).toSet();
+      debugPrint('AddMore: existing IDs: $existingIds');
+      final newAttractions = result
+          .where((a) => !existingIds.contains(a.id))
+          .toList();
+      debugPrint(
+        'AddMore: new attractions after filter: ${newAttractions.length}',
+      );
+
+      if (newAttractions.isEmpty) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                '这些景点已经添加过了 (${result.length}个)',
+                style: const TextStyle(fontFamily: 'SimHei'),
+              ),
+              duration: const Duration(seconds: 2),
+            ),
+          );
         }
-      });
-      _loadRouteData();
+        return;
+      }
+
+      if (mounted) {
+        setState(() {
+          for (final a in newAttractions) {
+            _attractions.add(a);
+            _dayAssignments.add(dayIndex);
+          }
+          debugPrint('AddMore: total attractions now: ${_attractions.length}');
+        });
+        _loadRouteData();
+      }
+    } else {
+      debugPrint('AddMore: result is null or empty');
     }
   }
 }

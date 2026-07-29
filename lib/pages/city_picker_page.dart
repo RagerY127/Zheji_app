@@ -600,14 +600,18 @@ class _CityPickerPageState extends State<CityPickerPage> {
           country: country,
           existingAttractions: widget.existingAttractions,
           onAttractionsConfirmed: (attractions) {
-            widget.onAttractionsSelected(city, attractions);
-            // AttractionSelectionPage._confirmSelection() 已经 pop 了一次
-            // 这里只需要再 pop 一次关闭 CityPickerPage，同时返回新景点
-            Navigator.pop(context, attractions);
+            // Callback is called but we handle the pop in .then()
+            debugPrint('CityPicker: onAttractionsConfirmed called with ${attractions.length} attractions');
           },
         ),
       ),
-    );
+    ).then((result) {
+      debugPrint('CityPicker: AttractionSelectionPage returned: $result');
+      if (result != null && result is List<Attraction> && result.isNotEmpty) {
+        widget.onAttractionsSelected(city, result);
+        Navigator.pop(context, result);
+      }
+    });
   }
 
   void _showImageSourceDialog() {

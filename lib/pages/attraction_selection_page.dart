@@ -155,8 +155,18 @@ class _AttractionSelectionPageState extends State<AttractionSelectionPage> {
 
   void _confirmSelection() {
     if (_selectedAttractions.isNotEmpty) {
-      widget.onAttractionsConfirmed(_selectedAttractions);
-      Navigator.pop(context);
+      // Only return newly selected attractions (exclude existing ones)
+      final existingIds = widget.existingAttractions.map((a) => a.id).toSet();
+      final newAttractions = _selectedAttractions
+          .where((a) => !existingIds.contains(a.id))
+          .toList();
+      debugPrint(
+        'AttractionSelection: confirming ${newAttractions.length} new attractions',
+      );
+      if (newAttractions.isNotEmpty) {
+        widget.onAttractionsConfirmed(newAttractions);
+        Navigator.pop(context, newAttractions);
+      }
     }
   }
 

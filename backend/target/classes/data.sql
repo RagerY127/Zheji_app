@@ -4,11 +4,11 @@
 
 -- ==================== 用户数据 ====================
 INSERT INTO users (id, nickname, avatar, email, phone, password, points, language, is_photographer, photographer_status) VALUES
-(1, '辙迹用户A', 'https://example.com/avatar1.jpg', 'userA@test.com', '13800000001', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 150, 'zh', FALSE, 'pending'),
-(2, '辙迹用户B', 'https://example.com/avatar2.jpg', 'userB@test.com', '13800000002', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 80, 'zh', FALSE, 'pending'),
-(3, '辙迹用户C', 'https://example.com/avatar3.jpg', 'userC@test.com', '13800000003', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 320, 'en', TRUE, 'approved'),
-(4, '辙迹用户D', 'https://example.com/avatar4.jpg', 'userD@test.com', '13800000004', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 45, 'zh', FALSE, 'pending'),
-(5, '辙迹用户E', 'https://example.com/avatar5.jpg', 'userE@test.com', '13800000005', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 500, 'zh', TRUE, 'approved');
+(1, 'UserA', 'https://example.com/avatar1.jpg', 'userA@test.com', '13800000001', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 150, 'zh', FALSE, 'pending'),
+(2, 'UserB', 'https://example.com/avatar2.jpg', 'userB@test.com', '13800000002', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 80, 'zh', FALSE, 'pending'),
+(3, 'UserC', 'https://example.com/avatar3.jpg', 'userC@test.com', '13800000003', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 320, 'en', TRUE, 'approved'),  
+(4, 'UserD', 'https://example.com/avatar4.jpg', 'userD@test.com', '13800000004', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 45, 'zh', FALSE, 'pending'),
+(5, 'UserE', 'https://example.com/avatar5.jpg', 'userE@test.com', '13800000005', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 500, 'zh', TRUE, 'approved');
 
 -- ==================== 路线数据（不同状态） ====================
 -- 用户A的路线：草稿、编辑中、已结束

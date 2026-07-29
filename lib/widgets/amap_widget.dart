@@ -13,6 +13,8 @@ Widget createAMapWidget({
   String pinImageBase64 = '',
   bool isTripMode = false,
   List<Map<String, dynamic>>? routeSegments,
+  List<int>? dayAssignments,
+  int? selectedDay,
 }) {
   return AMapPlatformWidget(
     key: key,
@@ -24,5 +26,7 @@ Widget createAMapWidget({
     pinImageBase64: pinImageBase64,
     isTripMode: isTripMode,
     routeSegments: routeSegments,
+    dayAssignments: dayAssignments,
+    selectedDay: selectedDay,
   );
 }

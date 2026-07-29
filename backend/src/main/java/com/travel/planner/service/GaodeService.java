@@ -247,4 +247,98 @@ public class GaodeService {
         result.put("address", address != null ? address : name);
         return result;
     }
+
+    /**
+     * 根据坐标列表计算路线（用于行程确认页）
+     * @param coordinates 坐标列表
+     * @param transportMode 交通方式
+     * @return 包含总距离、总时长、各段路线信息的Map
+     */
+    public Map<String, Object> calculateRouteByCoordinates(
+            List<com.travel.planner.dto.request.RoutePlanRequest.Coordinate> coordinates,
+            String transportMode) {
+        if (coordinates == null || coordinates.size() < 2) {
+            throw new IllegalArgumentException("至少需要2个坐标点");
+        }
+
+        Map<String, Object> result = new HashMap<>();
+        List<Map<String, Object>> segments = new ArrayList<>();
+        int totalDistance = 0;
+        int totalDuration = 0;
+
+        for (int i = 0; i < coordinates.size() - 1; i++) {
+            var from = coordinates.get(i);
+            var to = coordinates.get(i + 1);
+
+            Map<String, Object> segment = calculateSegmentByCoords(
+                    from.getLatitude(), from.getLongitude(),
+                    to.getLatitude(), to.getLongitude(),
+                    transportMode, i);
+
+            segments.add(segment);
+            totalDistance += (Integer) segment.get("distance");
+            totalDuration += (Integer) segment.get("duration");
+        }
+
+        result.put("totalDistance", totalDistance);
+        result.put("totalDuration", totalDuration);
+        result.put("segments", segments);
+        return result;
+    }
+
+    private Map<String, Object> calculateSegmentByCoords(
+            double fromLat, double fromLng, double toLat, double toLng,
+            String transportMode, int index) {
+        try {
+            String origin = fromLng + "," + fromLat;
+            String destination = toLng + "," + toLat;
+
+            String response = callGaodeAPI(origin, destination, transportMode);
+            JsonNode jsonNode = objectMapper.readTree(response);
+
+            if ("1".equals(jsonNode.get("status").asText())) {
+                JsonNode route = jsonNode.get("route");
+                JsonNode paths = route.get("paths");
+
+                if (paths != null && !paths.isEmpty()) {
+                    JsonNode path = paths.get(0);
+                    int distance = path.get("distance").asInt();
+                    int duration = path.get("duration").asInt();
+
+                    String polyline = "";
+                    JsonNode steps = path.get("steps");
+                    if (steps != null && !steps.isEmpty()) {
+                        StringBuilder sb = new StringBuilder();
+                        for (JsonNode step : steps) {
+                            sb.append(step.get("polyline").asText());
+                        }
+                        polyline = sb.toString();
+                    }
+
+                    Map<String, Object> segment = new HashMap<>();
+                    segment.put("index", index);
+                    segment.put("distance", distance);
+                    segment.put("duration", duration);
+                    segment.put("polyline", polyline);
+                    return segment;
+                }
+            }
+
+            logger.warn("高德API调用失败: {}", jsonNode.get("info").asText());
+        } catch (Exception e) {
+            logger.error("计算路线段失败: {}", e.getMessage());
+        }
+
+        // fallback
+        double dist = calculateDistance(fromLat, fromLng, toLat, toLng);
+        int distM = (int) (dist * 1000);
+        int durS = (int) (distM / 10.0);
+
+        Map<String, Object> segment = new HashMap<>();
+        segment.put("index", index);
+        segment.put("distance", distM);
+        segment.put("duration", durS);
+        segment.put("polyline", "");
+        return segment;
+    }
 }

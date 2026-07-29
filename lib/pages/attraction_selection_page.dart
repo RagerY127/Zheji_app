@@ -285,7 +285,7 @@ class _AttractionSelectionPageState extends State<AttractionSelectionPage> {
       children: [
         Expanded(
           flex: 3,
-          child: AMapWidget(
+          child: createAMapWidget(
             attractions: _filteredAttractions,
             selectedAttraction: _selectedAttractions.isNotEmpty
                 ? _selectedAttractions.last

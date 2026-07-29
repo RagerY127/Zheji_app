@@ -1,18 +1,25 @@
 package com.travel.planner.dto.request;
 
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.util.List;
 
 @Data
 public class RoutePlanRequest {
-    @NotNull(message = "天数不能为空")
-    private Integer dayNumber;
     
-    private String preference;
+    /**
+     * 坐标点列表，每个点包含 latitude 和 longitude
+     */
+    private List<Coordinate> coordinates;
     
-    @NotEmpty(message = "POI列表不能为空")
-    private List<Long> poiIds;
+    /**
+     * 交通方式：driving / walking / bicycling
+     */
+    private String transportMode = "driving";
+    
+    @Data
+    public static class Coordinate {
+        private Double latitude;
+        private Double longitude;
+    }
 }

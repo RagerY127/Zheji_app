@@ -195,15 +195,20 @@ public class RoutePlanningService {
     public RoutePlanDTO planRoute(Long userId, RoutePlanRequest request) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("用户不存在"));
-        
-        // 获取POI列表
-        List<POI> pois = poiRepository.findAllById(request.getPoiIds());
-        if (pois.size() != request.getPoiIds().size()) {
-            throw new BusinessException("部分POI不存在");
+
+        // 根据坐标点创建POI
+        List<POI> pois = new ArrayList<>();
+        for (int i = 0; i < request.getCoordinates().size(); i++) {
+            RoutePlanRequest.Coordinate coord = request.getCoordinates().get(i);
+            POI poi = new POI();
+            poi.setName("途经点" + (i + 1));
+            poi.setLatitude(coord.getLatitude());
+            poi.setLongitude(coord.getLongitude());
+            pois.add(poi);
         }
-        
+
         // 调用高德API规划路线
-        String transportMode = request.getPreference() != null ? request.getPreference() : "driving";
+        String transportMode = request.getTransportMode() != null ? request.getTransportMode() : "driving";
         Map<String, Object> gaodeResult = gaodeService.calculateRoute(pois, transportMode);
         
         // 创建路线

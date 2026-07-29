@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../widgets/bottom_nav_bar.dart';
+import '../i18n/translations.dart';
+import '../providers/language_manager.dart';
 import 'travel_page.dart';
 import 'explore_page.dart';
 import 'import_page.dart';
@@ -13,6 +15,7 @@ class MainShell extends StatefulWidget {
 }
 
 class _MainShellState extends State<MainShell> with TickerProviderStateMixin {
+  String get _lang => LanguageManager.instance.lang;
   int _selectedIndex = 0;
   int _prevIndex = 0;
   bool _showActions = false;
@@ -171,9 +174,15 @@ class _MainShellState extends State<MainShell> with TickerProviderStateMixin {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        _buildActionCard('导入', _onImport),
+                        _buildActionCard(
+                          AppTranslations.get('import_trip', _lang),
+                          _onImport,
+                        ),
                         const SizedBox(height: 12),
-                        _buildActionCard('创建', _onCreate),
+                        _buildActionCard(
+                          AppTranslations.get('create_trip', _lang),
+                          _onCreate,
+                        ),
                       ],
                     ),
                   ),

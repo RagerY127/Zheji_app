@@ -44,4 +44,6 @@ public interface AttractionRepository extends JpaRepository<Attraction, Long> {
 
     @Query("SELECT DISTINCT a.category FROM Attraction a WHERE a.country = :country AND a.city = :city")
     List<String> findDistinctCategoryByCountryAndCity(@Param("country") String country, @Param("city") String city);
+
+    List<Attraction> findByNameContaining(String name);
 }

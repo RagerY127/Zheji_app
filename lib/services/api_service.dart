@@ -1,15 +1,15 @@
 import 'dart:convert';
-import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import '../models/attraction.dart';
 
 class ApiService {
   static String get _baseUrl {
-    if (Platform.isAndroid) {
-      return 'http://10.0.2.2:8080';
+    if (kIsWeb || defaultTargetPlatform == TargetPlatform.windows) {
+      return 'http://localhost:8080';
     }
-    return 'http://localhost:8080';
+    // 在 Android 模拟器上使用 10.0.2.2 访问宿主机
+    return 'http://10.0.2.2:8080';
   }
 
   final http.Client _client = http.Client();
@@ -139,6 +139,79 @@ class ApiService {
       }
     } catch (e) {
       return [];
+    }
+  }
+
+  /// 通过图片识别景点
+  Future<List<Attraction>> recognizeAttractionsFromImage(
+    String base64Image,
+  ) async {
+    try {
+      final response = await _client
+          .post(
+            Uri.parse('$_baseUrl/api/attractions/recognize'),
+            headers: {'Content-Type': 'application/json'},
+            body: json.encode({'image': base64Image}),
+          )
+          .timeout(const Duration(seconds: 30));
+
+      debugPrint('图片识别API响应状态: ${response.statusCode}');
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        final code = data['code'];
+        if (code == 200) {
+          final listData = data['data'] as List<dynamic>? ?? [];
+          return listData
+              .map((e) => Attraction.fromJson(e as Map<String, dynamic>))
+              .toList();
+        } else {
+          throw Exception('API错误: ${data['message']}');
+        }
+      } else {
+        throw Exception(
+          'Failed to recognize attractions: ${response.statusCode}',
+        );
+      }
+    } catch (e) {
+      debugPrint('图片识别API请求失败: $e');
+      rethrow;
+    }
+  }
+
+  /// 路线规划：根据坐标列表计算各段距离和时间
+  Future<Map<String, dynamic>> planRoute(
+    List<Map<String, double>> coordinates, {
+    String transportMode = 'driving',
+  }) async {
+    try {
+      final response = await _client
+          .post(
+            Uri.parse('$_baseUrl/api/route/plan'),
+            headers: {'Content-Type': 'application/json'},
+            body: json.encode({
+              'coordinates': coordinates,
+              'transportMode': transportMode,
+            }),
+          )
+          .timeout(const Duration(seconds: 30));
+
+      debugPrint('路线规划API响应状态: ${response.statusCode}');
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        final code = data['code'];
+        if (code == 200) {
+          return data['data'] as Map<String, dynamic>;
+        } else {
+          throw Exception('API错误: ${data['message']}');
+        }
+      } else {
+        throw Exception('Failed to plan route: ${response.statusCode}');
+      }
+    } catch (e) {
+      debugPrint('路线规划API请求失败: $e');
+      rethrow;
     }
   }
 }

@@ -20,6 +20,25 @@ class _DatePickerSheetState extends State<DatePickerSheet> {
 
   String t(String key) => AppTranslations.get(key, _lang);
 
+  String _getMonthText(DateTime date) {
+    final monthKeys = [
+      'jan',
+      'feb',
+      'mar',
+      'apr',
+      'may',
+      'jun',
+      'jul',
+      'aug',
+      'sep',
+      'oct',
+      'nov',
+      'dec',
+    ];
+    final monthKey = monthKeys[date.month - 1];
+    return '${date.year} ${t(monthKey)}';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -210,7 +229,7 @@ class _DatePickerSheetState extends State<DatePickerSheet> {
                 icon: const Icon(Icons.chevron_left),
               ),
               Text(
-                '${_focusedMonth.year}年${_focusedMonth.month}月',
+                _getMonthText(_focusedMonth),
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,

@@ -321,11 +321,11 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 乐天世界
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('乐天世界', '韩国', '首尔特别市', 'Seoul', '松坡区', '奥林匹克路240', 37.5111, 127.0980, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Lotte_World_2019.jpg/800px-Lotte_World_2019.jpg', '韩国最大主题乐园，过山车和水上乐园闻名', 56000.00, '成人56000韩元', '优点：游乐设施丰富，适合亲子，表演精彩；缺点：门票贵，排队时间长', 'https://www.xiaohongshu.com/explore/乐天世界攻略,https://www.xiaohongshu.com/explore/过山车', '主题乐园', 4.6, 8900, true);
+('乐天世界', '韩国', '首尔特别市', 'Seoul', '松坡区', '奥林匹克路240', 37.5111, 127.0980, 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Lotte_World_ice_rink.jpg/800px-Lotte_World_ice_rink.jpg', '韩国最大主题乐园，过山车和水上乐园闻名', 56000.00, '成人56000韩元', '优点：游乐设施丰富，适合亲子，表演精彩；缺点：门票贵，排队时间长', 'https://www.xiaohongshu.com/explore/乐天世界攻略,https://www.xiaohongshu.com/explore/过山车', '主题乐园', 4.6, 8900, true);
 
 -- 梨花女子大学
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('梨花女子大学', '韩国', '首尔特别市', 'Seoul', '西大门区', '梨花女大街', 37.5636, 126.9460, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Ewha_Womans_University_2019.jpg/800px-Ewha_Womans_University_2019.jpg', '首尔著名女大，校园和购物街闻名', 0.00, '免费开放', '优点：校园优美，购物街便宜，美食丰富；缺点：周末冷清，部分店铺关门', 'https://www.xiaohongshu.com/explore/梨大攻略,https://www.xiaohongshu.com/explore/梨大购物', '文化街区', 4.4, 8500, true);
+('梨花女子大学', '韩国', '首尔特别市', 'Seoul', '西大门区', '梨花女大街', 37.5636, 126.9460, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Ewha_Womans_University_%28Seoul%2C_South_Korea%29.jpg/800px-Ewha_Womans_University_%28Seoul%2C_South_Korea%29.jpg', '首尔著名女大，校园和购物街闻名', 0.00, '免费开放', '优点：校园优美，购物街便宜，美食丰富；缺点：周末冷清，部分店铺关门', 'https://www.xiaohongshu.com/explore/梨大攻略,https://www.xiaohongshu.com/explore/梨大购物', '文化街区', 4.4, 8500, true);
 
 -- 弘大
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -337,7 +337,7 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- COEX购物中心
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('COEX购物中心', '韩国', '首尔特别市', 'Seoul', '江南区', '永东大路513', 37.5106, 127.0590, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/COEX_2019.jpg/800px-COEX_2019.jpg', '首尔最大地下购物中心，星空图书馆闻名', 0.00, '免费开放', '优点：购物方便，星空图书馆打卡，美食丰富；缺点：面积大易迷路，周末人多', 'https://www.xiaohongshu.com/explore/COEX攻略,https://www.xiaohongshu.com/explore/星空图书馆', '文化街区', 4.4, 8200, true);
+('COEX购物中心', '韩国', '首尔特别市', 'Seoul', '江南区', '永东大路513', 37.5106, 127.0590, 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Seoul_COEX_Mall.jpg/800px-Seoul_COEX_Mall.jpg', '首尔最大地下购物中心，星空图书馆闻名', 0.00, '免费开放', '优点：购物方便，星空图书馆打卡，美食丰富；缺点：面积大易迷路，周末人多', 'https://www.xiaohongshu.com/explore/COEX攻略,https://www.xiaohongshu.com/explore/星空图书馆', '文化街区', 4.4, 8200, true);
 
 -- 昌德宫
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -439,23 +439,23 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 好莱坞
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('好莱坞', '美国', '加利福尼亚州', 'Los Angeles', '好莱坞', '好莱坞大道', 34.0922, -118.3347, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Hollywood_2019.jpg/800px-Hollywood_2019.jpg', '世界电影中心，好莱坞标志闻名', 0.00, '免费开放', '优点：电影地标，明星氛围，拍照打卡；缺点：周边较乱，小偷较多', 'https://www.xiaohongshu.com/explore/好莱坞攻略,https://www.xiaohongshu.com/explore/好莱坞标志', '文化街区', 4.4, 13500, true);
+('好莱坞', '美国', '加利福尼亚州', 'Los Angeles', '好莱坞', '好莱坞大道', 34.0922, -118.3347, 'https://upload.wikimedia.org/wikipedia/commons/4/44/6th_and_Windsor_view_of_Hollywood_sign.jpg', '世界电影中心，好莱坞标志闻名', 0.00, '免费开放', '优点：电影地标，明星氛围，拍照打卡；缺点：周边较乱，小偷较多', 'https://www.xiaohongshu.com/explore/好莱坞攻略,https://www.xiaohongshu.com/explore/好莱坞标志', '文化街区', 4.4, 13500, true);
 
 -- 星光大道
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('星光大道', '美国', '加利福尼亚州', 'Los Angeles', '好莱坞', '好莱坞大道', 34.1016, -118.3267, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Walk_of_Fame_2019.jpg/800px-Walk_of_Fame_2019.jpg', '好莱坞明星手印大道，2000多颗星', 0.00, '免费开放', '优点：明星手印，电影地标，拍照打卡；缺点：周边较乱，小偷较多', 'https://www.xiaohongshu.com/explore/星光大道攻略,https://www.xiaohongshu.com/explore/明星手印', '文化街区', 4.3, 12800, true);
+('星光大道', '美国', '加利福尼亚州', 'Los Angeles', '好莱坞', '好莱坞大道', 34.1016, -118.3267, 'https://upload.wikimedia.org/wikipedia/commons/3/32/1993_walk_of_fame_michael_jackson.jpg', '好莱坞明星手印大道，2000多颗星', 0.00, '免费开放', '优点：明星手印，电影地标，拍照打卡；缺点：周边较乱，小偷较多', 'https://www.xiaohongshu.com/explore/星光大道攻略,https://www.xiaohongshu.com/explore/明星手印', '文化街区', 4.3, 12800, true);
 
 -- 环球影城
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('环球影城', '美国', '加利福尼亚州', 'Los Angeles', '环球城', '环球城广场', 34.1367, -118.3533, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Universal_Studios_Hollywood_2019.jpg/800px-Universal_Studios_Hollywood_2019.jpg', '好莱坞电影主题乐园，影城之旅闻名', 109.00, '成人109美元起', '优点：电影主题精彩，影城之旅震撼，适合亲子；缺点：门票贵，排队时间长', 'https://www.xiaohongshu.com/explore/环球影城攻略,https://www.xiaohongshu.com/explore/影城之旅', '主题乐园', 4.7, 14200, true);
+('环球影城', '美国', '加利福尼亚州', 'Los Angeles', '环球城', '环球城广场', 34.1367, -118.3533, 'https://upload.wikimedia.org/wikipedia/commons/5/52/Universal_Studios_Gate_3_Lankershim_2015-04-19.jpg', '好莱坞电影主题乐园，影城之旅闻名', 109.00, '成人109美元起', '优点：电影主题精彩，影城之旅震撼，适合亲子；缺点：门票贵，排队时间长', 'https://www.xiaohongshu.com/explore/环球影城攻略,https://www.xiaohongshu.com/explore/影城之旅', '主题乐园', 4.7, 14200, true);
 
 -- 比弗利山庄
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('比弗利山庄', '美国', '加利福尼亚州', 'Los Angeles', '比弗利山庄', '罗迪欧大道', 34.0736, -118.4004, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Beverly_Hills_2019.jpg/800px-Beverly_Hills_2019.jpg', '富人区，奢侈品购物和明星豪宅', 0.00, '免费开放', '优点：富人区氛围，奢侈品齐全，明星豪宅；缺点：消费水平高，周边商业少', 'https://www.xiaohongshu.com/explore/比弗利山庄攻略,https://www.xiaohongshu.com/explore/明星豪宅', '文化街区', 4.4, 9800, true);
+('比弗利山庄', '美国', '加利福尼亚州', 'Los Angeles', '比弗利山庄', '罗迪欧大道', 34.0736, -118.4004, 'https://upload.wikimedia.org/wikipedia/commons/6/6d/170619_Rodeo_Drive.jpg', '富人区，奢侈品购物和明星豪宅', 0.00, '免费开放', '优点：富人区氛围，奢侈品齐全，明星豪宅；缺点：消费水平高，周边商业少', 'https://www.xiaohongshu.com/explore/比弗利山庄攻略,https://www.xiaohongshu.com/explore/明星豪宅', '文化街区', 4.4, 9800, true);
 
 -- 圣莫尼卡海滩
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('圣莫尼卡海滩', '美国', '加利福尼亚州', 'Los Angeles', '圣莫尼卡', '圣莫尼卡码头', 34.0094, -118.4973, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Santa_Monica_Beach_2019.jpg/800px-Santa_Monica_Beach_2019.jpg', '洛杉矶最美丽的海滩，码头游乐园', 0.00, '免费开放', '优点：海滩优美，码头游乐园，日落最美；缺点：夏季人多，周边停车难', 'https://www.xiaohongshu.com/explore/圣莫尼卡攻略,https://www.xiaohongshu.com/explore/码头日落', '自然风景', 4.6, 11500, true);
+('圣莫尼卡海滩', '美国', '加利福尼亚州', 'Los Angeles', '圣莫尼卡', '圣莫尼卡码头', 34.0094, -118.4973, 'https://upload.wikimedia.org/wikipedia/commons/0/04/Santa_Monica_Pier%2C_Santa_Monica%2C_California_%286%29_%283124893927%29.jpg', '洛杉矶最美丽的海滩，码头游乐园', 0.00, '免费开放', '优点：海滩优美，码头游乐园，日落最美；缺点：夏季人多，周边停车难', 'https://www.xiaohongshu.com/explore/圣莫尼卡攻略,https://www.xiaohongshu.com/explore/码头日落', '自然风景', 4.6, 11500, true);
 
 -- 格里菲斯天文台
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -467,7 +467,7 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 斯台普斯中心
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('斯台普斯中心', '美国', '加利福尼亚州', 'Los Angeles', '市中心', '芝加哥大道1111号', 34.0430, -118.2670, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Staples_Center_2019.jpg/800px-Staples_Center_2019.jpg', '湖人队主场，NBA球迷朝圣地', 0.00, '外部免费，比赛票另购', '优点：NBA地标，湖人队主场，氛围热烈；缺点：比赛票贵，周边停车难', 'https://www.xiaohongshu.com/explore/斯台普斯攻略,https://www.xiaohongshu.com/explore/湖人比赛', '现代建筑', 4.5, 8500, true);
+('斯台普斯中心', '美国', '加利福尼亚州', 'Los Angeles', '市中心', '芝加哥大道1111号', 34.0430, -118.2670, 'https://upload.wikimedia.org/wikipedia/commons/2/28/Crypto.com_Arena_Star_Plaza_entrance.jpg', '湖人队主场，NBA球迷朝圣地', 0.00, '外部免费，比赛票另购', '优点：NBA地标，湖人队主场，氛围热烈；缺点：比赛票贵，周边停车难', 'https://www.xiaohongshu.com/explore/斯台普斯攻略,https://www.xiaohongshu.com/explore/湖人比赛', '现代建筑', 4.5, 8500, true);
 
 -- 盖蒂中心
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -493,7 +493,7 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 圣彼得大教堂
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('圣彼得大教堂', '意大利', '拉齐奥大区', 'Rome', '梵蒂冈城', '圣彼得广场', 41.9022, 12.4539, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/St_Peters_Basilica_2019.jpg/800px-St_Peters_Basilica_2019.jpg', '世界最大的教堂，米开朗基罗的圆顶', 0.00, '免费开放，登圆顶8欧元', '优点：建筑壮观，宗教圣地，米开朗基罗作品；缺点：人多拥挤，需着正装', 'https://www.xiaohongshu.com/explore/圣彼得大教堂攻略,https://www.xiaohongshu.com/explore/圆顶全景', '宗教文化', 4.8, 14200, true);
+('圣彼得大教堂', '意大利', '拉齐奥大区', 'Rome', '梵蒂冈城', '圣彼得广场', 41.9022, 12.4539, 'https://upload.wikimedia.org/wikipedia/commons/2/25/Bas%C3%ADlica_de_San_Pedro%2C_Ciudad_del_Vaticano%2C_2022-09-14%2C_DD_07-09_HDR.jpg', '世界最大的教堂，米开朗基罗的圆顶', 0.00, '免费开放，登圆顶8欧元', '优点：建筑壮观，宗教圣地，米开朗基罗作品；缺点：人多拥挤，需着正装', 'https://www.xiaohongshu.com/explore/圣彼得大教堂攻略,https://www.xiaohongshu.com/explore/圆顶全景', '宗教文化', 4.8, 14200, true);
 
 -- 特莱维喷泉
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -513,7 +513,7 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 西斯廷教堂
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('西斯廷教堂', '意大利', '拉齐奥大区', 'Rome', '梵蒂冈城', '梵蒂冈博物馆内', 41.9029, 12.4534, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Sistine_Chapel_2019.jpg/800px-Sistine_Chapel_2019.jpg', '米开朗基罗的《创世纪》和《最后的审判》', 17.00, '含梵蒂冈博物馆联票', '优点：艺术品珍贵，天顶画震撼，宗教圣地；缺点：人多拥挤，禁止拍照', 'https://www.xiaohongshu.com/explore/西斯廷教堂攻略,https://www.xiaohongshu.com/explore/创世纪', '博物馆', 4.8, 11200, true);
+('西斯廷教堂', '意大利', '拉齐奥大区', 'Rome', '梵蒂冈城', '梵蒂冈博物馆内', 41.9029, 12.4534, 'https://upload.wikimedia.org/wikipedia/commons/d/db/Lightmatter_Sistine_Chapel_ceiling.jpg', '米开朗基罗的《创世纪》和《最后的审判》', 17.00, '含梵蒂冈博物馆联票', '优点：艺术品珍贵，天顶画震撼，宗教圣地；缺点：人多拥挤，禁止拍照', 'https://www.xiaohongshu.com/explore/西斯廷教堂攻略,https://www.xiaohongshu.com/explore/创世纪', '博物馆', 4.8, 11200, true);
 
 -- 纳沃纳广场
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -525,7 +525,7 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 真理之口
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('真理之口', '意大利', '拉齐奥大区', 'Rome', '罗马市中心', '科斯梅丁圣母教堂', 41.8889, 12.4813, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Mouth_of_Truth_2019.jpg/800px-Mouth_of_Truth_2019.jpg', '古罗马大理石面具，罗马假日取景地', 0.00, '免费参观', '优点：历史意义，电影取景地，拍照打卡；缺点：排队时间长，周边商业少', 'https://www.xiaohongshu.com/explore/真理之口攻略,https://www.xiaohongshu.com/explore/罗马假日', '历史古迹', 4.4, 7600, true);
+('真理之口', '意大利', '拉齐奥大区', 'Rome', '罗马市中心', '科斯梅丁圣母教堂', 41.8889, 12.4813, 'https://upload.wikimedia.org/wikipedia/commons/f/fc/Mouth_of_Truth.png', '古罗马大理石面具，罗马假日取景地', 0.00, '免费参观', '优点：历史意义，电影取景地，拍照打卡；缺点：排队时间长，周边商业少', 'https://www.xiaohongshu.com/explore/真理之口攻略,https://www.xiaohongshu.com/explore/罗马假日', '历史古迹', 4.4, 7600, true);
 
 -- ============ 西班牙巴塞罗那 (Barcelona, Spain) ============
 
@@ -581,45 +581,45 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 蓝色清真寺
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('蓝色清真寺', '土耳其', '伊斯坦布尔', 'Istanbul', '法提赫', '阿特梅丹路', 41.0054, 28.9768, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Blue_Mosque_2019.jpg/800px-Blue_Mosque_2019.jpg', '奥斯曼建筑杰作，蓝色瓷砖闻名', 0.00, '免费参观，礼拜时间关闭', '优点：建筑精美，蓝色瓷砖美，宗教氛围；缺点：需着正装，礼拜时间关闭', 'https://www.xiaohongshu.com/explore/蓝色清真寺攻略,https://www.xiaohongshu.com/explore/蓝色瓷砖', '宗教文化', 4.7, 13500, true);
+('蓝色清真寺', '土耳其', '伊斯坦布尔', 'Istanbul', '法提赫', '阿特梅丹路', 41.0054, 28.9768, 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Blue_Mosque_Courtyard_Dusk_Wikimedia_Commons.jpg/800px-Blue_Mosque_Courtyard_Dusk_Wikimedia_Commons.jpg', '奥斯曼建筑杰作，蓝色瓷砖闻名', 0.00, '免费参观，礼拜时间关闭', '优点：建筑精美，蓝色瓷砖美，宗教氛围；缺点：需着正装，礼拜时间关闭', 'https://www.xiaohongshu.com/explore/蓝色清真寺攻略,https://www.xiaohongshu.com/explore/蓝色瓷砖', '宗教文化', 4.7, 13500, true);
 
 -- 托普卡帕宫
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('托普卡帕宫', '土耳其', '伊斯坦布尔', 'Istanbul', '法提赫', '坎库尔塔兰路', 41.0115, 28.9833, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Topkapi_Palace_2019.jpg/800px-Topkapi_Palace_2019.jpg', '奥斯曼帝国皇宫，珍宝和后宫闻名', 100.00, '成人100里拉，后宫另付', '优点：历史底蕴深厚，珍宝丰富，博斯普鲁斯景；缺点：面积大需体力，后宫另付费', 'https://www.xiaohongshu.com/explore/托普卡帕宫攻略,https://www.xiaohongshu.com/explore/后宫', '历史古迹', 4.7, 12800, true);
+('托普卡帕宫', '土耳其', '伊斯坦布尔', 'Istanbul', '法提赫', '坎库尔塔兰路', 41.0115, 28.9833, 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Istanbul_asv2020-02_img25_Topkap%C4%B1_Palace.jpg/800px-Istanbul_asv2020-02_img25_Topkap%C4%B1_Palace.jpg', '奥斯曼帝国皇宫，珍宝和后宫闻名', 100.00, '成人100里拉，后宫另付', '优点：历史底蕴深厚，珍宝丰富，博斯普鲁斯景；缺点：面积大需体力，后宫另付费', 'https://www.xiaohongshu.com/explore/托普卡帕宫攻略,https://www.xiaohongshu.com/explore/后宫', '历史古迹', 4.7, 12800, true);
 
 -- 大巴扎
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('大巴扎', '土耳其', '伊斯坦布尔', 'Istanbul', '法提赫', '大巴扎街', 41.0105, 28.9681, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Grand_Bazaar_2019.jpg/800px-Grand_Bazaar_2019.jpg', '世界最大室内市场，4000多家店铺', 0.00, '免费开放', '优点：商品丰富，传统氛围，可议价；缺点：人多拥挤，需辨别真假', 'https://www.xiaohongshu.com/explore/大巴扎攻略,https://www.xiaohongshu.com/explore/购物', '文化街区', 4.5, 14200, true);
+('大巴扎', '土耳其', '伊斯坦布尔', 'Istanbul', '法提赫', '大巴扎街', 41.0105, 28.9681, 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Turkey-03307_-_Grand_Bazaar_Entrance_%2811313016555%29.jpg/800px-Turkey-03307_-_Grand_Bazaar_Entrance_%2811313016555%29.jpg', '世界最大室内市场，4000多家店铺', 0.00, '免费开放', '优点：商品丰富，传统氛围，可议价；缺点：人多拥挤，需辨别真假', 'https://www.xiaohongshu.com/explore/大巴扎攻略,https://www.xiaohongshu.com/explore/购物', '文化街区', 4.5, 14200, true);
 
 -- 博斯普鲁斯海峡
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('博斯普鲁斯海峡', '土耳其', '伊斯坦布尔', 'Istanbul', '伊斯坦布尔', '海峡游船', 41.0902, 29.0200, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Bosphorus_2019.jpg/800px-Bosphorus_2019.jpg', '连接欧亚的海峡，游船欣赏两岸风光', 25.00, '游船25里拉起', '优点：欧亚风光，海景优美，日落最美；缺点：游船时间固定，冬季较冷', 'https://www.xiaohongshu.com/explore/博斯普鲁斯攻略,https://www.xiaohongshu.com/explore/海峡游船', '自然风景', 4.7, 11500, true);
+('博斯普鲁斯海峡', '土耳其', '伊斯坦布尔', 'Istanbul', '伊斯坦布尔', '海峡游船', 41.0902, 29.0200, 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Bosporus_Strait_and_Istanbul%2C_Turkey.jpeg/800px-Bosporus_Strait_and_Istanbul%2C_Turkey.jpeg', '连接欧亚的海峡，游船欣赏两岸风光', 25.00, '游船25里拉起', '优点：欧亚风光，海景优美，日落最美；缺点：游船时间固定，冬季较冷', 'https://www.xiaohongshu.com/explore/博斯普鲁斯攻略,https://www.xiaohongshu.com/explore/海峡游船', '自然风景', 4.7, 11500, true);
 
 -- 地下水宫
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('地下水宫', '土耳其', '伊斯坦布尔', 'Istanbul', '法提赫', '耶雷巴坦路1/3', 41.0083, 28.9783, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Basilica_Cistern_2019.jpg/800px-Basilica_Cistern_2019.jpg', '拜占庭时期地下蓄水池，美杜莎头像', 30.00, '成人30里拉', '优点：建筑独特，氛围神秘，美杜莎头像；缺点：光线较暗，人多拥挤', 'https://www.xiaohongshu.com/explore/地下水宫攻略,https://www.xiaohongshu.com/explore/美杜莎', '历史古迹', 4.6, 10800, true);
+('地下水宫', '土耳其', '伊斯坦布尔', 'Istanbul', '法提赫', '耶雷巴坦路1/3', 41.0083, 28.9783, 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Basilica_Cistern%2C_Constantinople.jpg/800px-Basilica_Cistern%2C_Constantinople.jpg', '拜占庭时期地下蓄水池，美杜莎头像', 30.00, '成人30里拉', '优点：建筑独特，氛围神秘，美杜莎头像；缺点：光线较暗，人多拥挤', 'https://www.xiaohongshu.com/explore/地下水宫攻略,https://www.xiaohongshu.com/explore/美杜莎', '历史古迹', 4.6, 10800, true);
 
 -- 独立大街
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('独立大街', '土耳其', '伊斯坦布尔', 'Istanbul', '贝伊奥卢', '独立大街', 41.0369, 28.9792, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Istiklal_Street_2019.jpg/800px-Istiklal_Street_2019.jpg', '伊斯坦布尔的香榭丽舍，购物和餐饮', 0.00, '免费开放', '优点：购物方便，美食丰富，氛围热闹；缺点：人多拥挤，小偷较多', 'https://www.xiaohongshu.com/explore/独立大街攻略,https://www.xiaohongshu.com/explore/购物', '文化街区', 4.4, 12500, true);
+('独立大街', '土耳其', '伊斯坦布尔', 'Istanbul', '贝伊奥卢', '独立大街', 41.0369, 28.9792, 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/%C4%B0stiklal_Caddesi.JPG/800px-%C4%B0stiklal_Caddesi.JPG', '伊斯坦布尔的香榭丽舍，购物和餐饮', 0.00, '免费开放', '优点：购物方便，美食丰富，氛围热闹；缺点：人多拥挤，小偷较多', 'https://www.xiaohongshu.com/explore/独立大街攻略,https://www.xiaohongshu.com/explore/购物', '文化街区', 4.4, 12500, true);
 
 -- 加拉太塔
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('加拉太塔', '土耳其', '伊斯坦布尔', 'Istanbul', '贝伊奥卢', '加拉太塔街', 41.0256, 28.9742, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Galata_Tower_2019.jpg/800px-Galata_Tower_2019.jpg', '中世纪石塔，伊斯坦布尔全景', 25.00, '成人25里拉', '优点：伊斯坦布尔全景，夜景美丽，历史建筑；缺点：排队时间长，顶部空间小', 'https://www.xiaohongshu.com/explore/加拉太塔攻略,https://www.xiaohongshu.com/explore/全景', '历史古迹', 4.5, 9800, true);
+('加拉太塔', '土耳其', '伊斯坦布尔', 'Istanbul', '贝伊奥卢', '加拉太塔街', 41.0256, 28.9742, 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Istanbul_Galata_Tower_IMG_8211_1920.jpg/800px-Istanbul_Galata_Tower_IMG_8211_1920.jpg', '中世纪石塔，伊斯坦布尔全景', 25.00, '成人25里拉', '优点：伊斯坦布尔全景，夜景美丽，历史建筑；缺点：排队时间长，顶部空间小', 'https://www.xiaohongshu.com/explore/加拉太塔攻略,https://www.xiaohongshu.com/explore/全景', '历史古迹', 4.5, 9800, true);
 
 -- 多尔玛巴赫切宫
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('多尔玛巴赫切宫', '土耳其', '伊斯坦布尔', 'Istanbul', '贝西克塔斯', '多尔玛巴赫切路', 41.0394, 29.0019, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Dolmabahce_Palace_2019.jpg/800px-Dolmabahce_Palace_2019.jpg', '奥斯曼晚期皇宫，欧洲风格建筑', 60.00, '成人60里拉，萨拉姆勒克另付', '优点：建筑豪华，博斯普鲁斯景，水晶吊灯；缺点：门票贵，需导游讲解', 'https://www.xiaohongshu.com/explore/多尔玛巴赫切宫攻略,https://www.xiaohongshu.com/explore/水晶吊灯', '历史古迹', 4.6, 8500, true);
+('多尔玛巴赫切宫', '土耳其', '伊斯坦布尔', 'Istanbul', '贝西克塔斯', '多尔玛巴赫切路', 41.0394, 29.0019, 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Dolmabahce_Palace_Istanbul.jpg/800px-Dolmabahce_Palace_Istanbul.jpg', '奥斯曼晚期皇宫，欧洲风格建筑', 60.00, '成人60里拉，萨拉姆勒克另付', '优点：建筑豪华，博斯普鲁斯景，水晶吊灯；缺点：门票贵，需导游讲解', 'https://www.xiaohongshu.com/explore/多尔玛巴赫切宫攻略,https://www.xiaohongshu.com/explore/水晶吊灯', '历史古迹', 4.6, 8500, true);
 
 -- 苏丹艾哈迈德区
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('苏丹艾哈迈德区', '土耳其', '伊斯坦布尔', 'Istanbul', '法提赫', '苏丹艾哈迈德', 41.0082, 28.9785, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Sultanahmet_2019.jpg/800px-Sultanahmet_2019.jpg', '伊斯坦布尔老城区，历史建筑集中', 0.00, '免费开放', '优点：历史底蕴深厚，建筑集中，拍照出片；缺点：人多拥挤，周边商业多', 'https://www.xiaohongshu.com/explore/苏丹艾哈迈德攻略,https://www.xiaohongshu.com/explore/老城区', '文化街区', 4.6, 11200, true);
+('苏丹艾哈迈德区', '土耳其', '伊斯坦布尔', 'Istanbul', '法提赫', '苏丹艾哈迈德', 41.0082, 28.9785, 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Sultanahmet_Square_%28Hippodrome%29%2C_Istanbul.jpg/800px-Sultanahmet_Square_%28Hippodrome%29%2C_Istanbul.jpg', '伊斯坦布尔老城区，历史建筑集中', 0.00, '免费开放', '优点：历史底蕴深厚，建筑集中，拍照出片；缺点：人多拥挤，周边商业多', 'https://www.xiaohongshu.com/explore/苏丹艾哈迈德攻略,https://www.xiaohongshu.com/explore/老城区', '文化街区', 4.6, 11200, true);
 
 -- ============ 俄罗斯莫斯科 (Moscow, Russia) ============
 
 -- 红场
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('红场', '俄罗斯', '莫斯科', 'Moscow', '中央区', '红场', 55.7539, 37.6208, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Red_Square_2019.jpg/800px-Red_Square_2019.jpg', '莫斯科中心广场，克里姆林宫和圣瓦西里大教堂', 0.00, '免费开放', '优点：历史地标，建筑壮观，夜景美丽；缺点：人多拥挤，冬季寒冷', 'https://www.xiaohongshu.com/explore/红场攻略,https://www.xiaohongshu.com/explore/红场夜景', '文化街区', 4.7, 14500, true);
+('红场', '俄罗斯', '莫斯科', 'Moscow', '中央区', '红场', 55.7539, 37.6208, 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg/800px-Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg', '莫斯科中心广场，克里姆林宫和圣瓦西里大教堂', 0.00, '免费开放', '优点：历史地标，建筑壮观，夜景美丽；缺点：人多拥挤，冬季寒冷', 'https://www.xiaohongshu.com/explore/红场攻略,https://www.xiaohongshu.com/explore/红场夜景', '文化街区', 4.7, 14500, true);
 
 -- 克里姆林宫
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -639,11 +639,11 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 麻雀山
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('麻雀山', '俄罗斯', '莫斯科', 'Moscow', '中央区', '麻雀山', 55.7107, 37.5445, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Sparrow_Hills_2019.jpg/800px-Sparrow_Hills_2019.jpg', '莫斯科最高点，莫斯科大学和观景台', 0.00, '免费开放', '优点：莫斯科全景，莫斯科大学建筑，夜景美丽；缺点：位置较远，冬季寒冷', 'https://www.xiaohongshu.com/explore/麻雀山攻略,https://www.xiaohongshu.com/explore/莫斯科全景', '自然风景', 4.5, 10500, true);
+('麻雀山', '俄罗斯', '莫斯科', 'Moscow', '中央区', '麻雀山', 55.7107, 37.5445, 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Vorobyovy_Gory_%28Sparrow_Hills%29._Moscow%2C_Russia.jpg/800px-Vorobyovy_Gory_%28Sparrow_Hills%29._Moscow%2C_Russia.jpg', '莫斯科最高点，莫斯科大学和观景台', 0.00, '免费开放', '优点：莫斯科全景，莫斯科大学建筑，夜景美丽；缺点：位置较远，冬季寒冷', 'https://www.xiaohongshu.com/explore/麻雀山攻略,https://www.xiaohongshu.com/explore/莫斯科全景', '自然风景', 4.5, 10500, true);
 
 -- 阿尔巴特街
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('阿尔巴特街', '俄罗斯', '莫斯科', 'Moscow', '中央区', '阿尔巴特街', 55.7520, 37.5931, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Arbat_Street_2019.jpg/800px-Arbat_Street_2019.jpg', '莫斯科最著名的步行街，艺术家和街头表演', 0.00, '免费开放', '优点：艺术氛围浓厚，街头表演，纪念品丰富；缺点：商业化严重，游客众多', 'https://www.xiaohongshu.com/explore/阿尔巴特街攻略,https://www.xiaohongshu.com/explore/街头表演', '文化街区', 4.4, 11200, true);
+('阿尔巴特街', '俄罗斯', '莫斯科', 'Moscow', '中央区', '阿尔巴特街', 55.7520, 37.5931, 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Arbat_Street_in_MSK.jpg/800px-Arbat_Street_in_MSK.jpg', '莫斯科最著名的步行街，艺术家和街头表演', 0.00, '免费开放', '优点：艺术氛围浓厚，街头表演，纪念品丰富；缺点：商业化严重，游客众多', 'https://www.xiaohongshu.com/explore/阿尔巴特街攻略,https://www.xiaohongshu.com/explore/街头表演', '文化街区', 4.4, 11200, true);
 
 -- 莫斯科地铁
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -651,7 +651,7 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 基督救世主大教堂
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('基督救世主大教堂', '俄罗斯', '莫斯科', 'Moscow', '中央区', '沃尔洪卡街15号', 55.7446, 37.6056, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Cathedral_of_Christ_the_Saviour_2019.jpg/800px-Cathedral_of_Christ_the_Saviour_2019.jpg', '莫斯科主教座堂，金色圆顶', 0.00, '免费参观', '优点：建筑壮观，金色圆顶，宗教氛围；缺点：内部参观受限，需着正装', 'https://www.xiaohongshu.com/explore/救世主大教堂攻略,https://www.xiaohongshu.com/explore/金色圆顶', '宗教文化', 4.6, 8200, true);
+('基督救世主大教堂', '俄罗斯', '莫斯科', 'Moscow', '中央区', '沃尔洪卡街15号', 55.7446, 37.6056, 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Moscow_-_Cathedral_of_Christ_the_Saviour.jpg/800px-Moscow_-_Cathedral_of_Christ_the_Saviour.jpg', '莫斯科主教座堂，金色圆顶', 0.00, '免费参观', '优点：建筑壮观，金色圆顶，宗教氛围；缺点：内部参观受限，需着正装', 'https://www.xiaohongshu.com/explore/救世主大教堂攻略,https://www.xiaohongshu.com/explore/金色圆顶', '宗教文化', 4.6, 8200, true);
 
 -- 高尔基公园
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -665,11 +665,11 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 柏林墙
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('柏林墙', '德国', '柏林', 'Berlin', '米特区', ' Bernauer Straße', 52.5352, 13.3901, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Berlin_Wall_2019.jpg/800px-Berlin_Wall_2019.jpg', '冷战象征，东边画廊和纪念中心', 0.00, '免费开放', '优点：历史意义深远，涂鸦艺术，纪念中心；缺点：部分区域较远，需步行', 'https://www.xiaohongshu.com/explore/柏林墙攻略,https://www.xiaohongshu.com/explore/东边画廊', '历史古迹', 4.6, 12800, true);
+('柏林墙', '德国', '柏林', 'Berlin', '米特区', ' Bernauer Straße', 52.5352, 13.3901, 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Bundesarchiv_B_145_Bild-F088809-0033%2C_Berlin%2C_East_Side_Gallery.jpg/800px-Bundesarchiv_B_145_Bild-F088809-0033%2C_Berlin%2C_East_Side_Gallery.jpg', '冷战象征，东边画廊和纪念中心', 0.00, '免费开放', '优点：历史意义深远，涂鸦艺术，纪念中心；缺点：部分区域较远，需步行', 'https://www.xiaohongshu.com/explore/柏林墙攻略,https://www.xiaohongshu.com/explore/东边画廊', '历史古迹', 4.6, 12800, true);
 
 -- 博物馆岛
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('博物馆岛', '德国', '柏林', 'Berlin', '米特区', '博物馆岛', 52.5193, 13.3996, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Museum_Island_2019.jpg/800px-Museum_Island_2019.jpg', '世界文化遗产，五座博物馆聚集', 19.00, '成人19欧元，联票', '优点：博物馆丰富，艺术品珍贵，建筑精美；缺点：面积大需体力，周一闭馆', 'https://www.xiaohongshu.com/explore/博物馆岛攻略,https://www.xiaohongshu.com/explore/博物馆联票', '博物馆', 4.7, 11500, true);
+('博物馆岛', '德国', '柏林', 'Berlin', '米特区', '博物馆岛', 52.5193, 13.3996, 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Museumsinsel_Berlin.jpg/800px-Museumsinsel_Berlin.jpg', '世界文化遗产，五座博物馆聚集', 19.00, '成人19欧元，联票', '优点：博物馆丰富，艺术品珍贵，建筑精美；缺点：面积大需体力，周一闭馆', 'https://www.xiaohongshu.com/explore/博物馆岛攻略,https://www.xiaohongshu.com/explore/博物馆联票', '博物馆', 4.7, 11500, true);
 
 -- 夏洛滕堡宫
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -681,11 +681,11 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 波茨坦广场
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('波茨坦广场', '德国', '柏林', 'Berlin', '米特区', '波茨坦广场', 52.5096, 13.3761, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Potsdamer_Platz_2019.jpg/800px-Potsdamer_Platz_2019.jpg', '柏林现代中心，索尼中心和购物中心', 0.00, '免费开放', '优点：现代建筑，购物方便，夜景美丽；缺点：商业化严重，游客众多', 'https://www.xiaohongshu.com/explore/波茨坦广场攻略,https://www.xiaohongshu.com/explore/索尼中心', '现代建筑', 4.4, 11200, true);
+('波茨坦广场', '德国', '柏林', 'Berlin', '米特区', '波茨坦广场', 52.5096, 13.3761, 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Potsdamer_Platz%2C_Berlin%2C_151024%2C_ako.jpg/800px-Potsdamer_Platz%2C_Berlin%2C_151024%2C_ako.jpg', '柏林现代中心，索尼中心和购物中心', 0.00, '免费开放', '优点：现代建筑，购物方便，夜景美丽；缺点：商业化严重，游客众多', 'https://www.xiaohongshu.com/explore/波茨坦广场攻略,https://www.xiaohongshu.com/explore/索尼中心', '现代建筑', 4.4, 11200, true);
 
 -- 柏林大教堂
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('柏林大教堂', '德国', '柏林', 'Berlin', '米特区', '教堂广场', 52.5193, 13.4015, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Berlin_Cathedral_2019.jpg/800px-Berlin_Cathedral_2019.jpg', '柏林主教座堂，圆顶建筑', 9.00, '成人9欧元', '优点：建筑壮观，圆顶精美，博物馆岛景；缺点：内部参观受限，登顶较累', 'https://www.xiaohongshu.com/explore/柏林大教堂攻略,https://www.xiaohongshu.com/explore/圆顶', '宗教文化', 4.5, 8500, true);
+('柏林大教堂', '德国', '柏林', 'Berlin', '米特区', '教堂广场', 52.5193, 13.4015, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Berlin_Cathedral_altar_area.JPG/800px-Berlin_Cathedral_altar_area.JPG', '柏林主教座堂，圆顶建筑', 9.00, '成人9欧元', '优点：建筑壮观，圆顶精美，博物馆岛景；缺点：内部参观受限，登顶较累', 'https://www.xiaohongshu.com/explore/柏林大教堂攻略,https://www.xiaohongshu.com/explore/圆顶', '宗教文化', 4.5, 8500, true);
 
 -- 佩加蒙博物馆
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -693,8 +693,8 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 库达姆大街
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('库达姆大街', '德国', '柏林', 'Berlin', '夏洛滕堡', '库达姆大街', 52.5045, 13.3319, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Kurfuerstendamm_2019.jpg/800px-Kurfuerstendamm_2019.jpg', '西柏林购物街，百货公司和品牌店', 0.00, '免费开放', '优点：购物方便，品牌齐全，咖啡馆多；缺点：消费水平高，周末人多', 'https://www.xiaohongshu.com/explore/库达姆大街攻略,https://www.xiaohongshu.com/explore/购物', '文化街区', 4.3, 10800, true);
+('库达姆大街', '德国', '柏林', 'Berlin', '夏洛滕堡', '库达姆大街', 52.5045, 13.3319, 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/U-Bahn_Berlin_Kurf%C3%BCrstendamm_U1.jpg/800px-U-Bahn_Berlin_Kurf%C3%BCrstendamm_U1.jpg', '西柏林购物街，百货公司和品牌店', 0.00, '免费开放', '优点：购物方便，品牌齐全，咖啡馆多；缺点：消费水平高，周末人多', 'https://www.xiaohongshu.com/explore/库达姆大街攻略,https://www.xiaohongshu.com/explore/购物', '文化街区', 4.3, 10800, true);
 
 -- 蒂尔加滕公园
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('蒂尔加滕公园', '德国', '柏林', 'Berlin', '米特区', '蒂尔加滕', 52.5145, 13.3503, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Tiergarten_2019.jpg/800px-Tiergarten_2019.jpg', '柏林最大的公园，胜利柱和动物园', 0.00, '免费开放', '优点：城市绿洲，胜利柱景观，适合散步；缺点：面积大易迷路，部分区域不安全', 'https://www.xiaohongshu.com/explore/蒂尔加滕攻略,https://www.xiaohongshu.com/explore/胜利柱', '自然风景', 4.5, 9500, true);
+('蒂尔加滕公园', '德国', '柏林', 'Berlin', '米特区', '蒂尔加滕', 52.5145, 13.3503, 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Siegessaeule_Aussicht_10-13_img3_Potsdamer_Platz.jpg/800px-Siegessaeule_Aussicht_10-13_img3_Potsdamer_Platz.jpg', '柏林最大的公园，胜利柱和动物园', 0.00, '免费开放', '优点：城市绿洲，胜利柱景观，适合散步；缺点：面积大易迷路，部分区域不安全', 'https://www.xiaohongshu.com/explore/蒂尔加滕攻略,https://www.xiaohongshu.com/explore/胜利柱', '自然风景', 4.5, 9500, true);

@@ -3,6 +3,7 @@ com\travel\planner\dto\response\POIDTO.class
 com\travel\planner\dto\request\JournalUpdateRequest.class
 com\travel\planner\config\CorsConfig.class
 com\travel\planner\dto\response\ContentImportResponse.class
+com\travel\planner\controller\ImageRecognitionController.class
 com\travel\planner\dto\request\ContentImportRequest.class
 com\travel\planner\repository\TravelJournalRepository.class
 com\travel\planner\model\Attraction.class
@@ -33,6 +34,7 @@ com\travel\planner\controller\BrowseController.class
 com\travel\planner\dto\response\RoutePlanDTO.class
 com\travel\planner\config\DataInitializer.class
 com\travel\planner\model\Skin.class
+com\travel\planner\dto\request\RoutePlanRequest$Coordinate.class
 com\travel\planner\model\Interaction.class
 com\travel\planner\repository\UserRepository.class
 com\travel\planner\dto\request\PointExchangeRequest.class
@@ -45,6 +47,7 @@ com\travel\planner\exception\GlobalExceptionHandler.class
 com\travel\planner\service\AttractionService.class
 com\travel\planner\repository\UserJournalCollectRepository.class
 com\travel\planner\service\POIService.class
+com\travel\planner\service\ImageRecognitionService.class
 com\travel\planner\service\ContentImportService.class
 com\travel\planner\config\SecurityConfig.class
 com\travel\planner\dto\request\InteractionRequest.class
@@ -73,6 +76,7 @@ com\travel\planner\dto\response\AIGenerateResponse.class
 com\travel\planner\repository\PointTransactionRepository.class
 com\travel\planner\controller\JournalController.class
 com\travel\planner\exception\ResourceNotFoundException.class
+com\travel\planner\controller\RoutePlanController.class
 com\travel\planner\model\TravelRoute.class
 com\travel\planner\model\UserBrowseHistory.class
 com\travel\planner\dto\request\JournalCreateRequest.class

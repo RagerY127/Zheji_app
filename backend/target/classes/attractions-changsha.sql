@@ -3,15 +3,15 @@
 
 -- 橘子洲
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('橘子洲', '中国', '湖南省', '长沙', '岳麓区', '湖南省长沙市岳麓区橘子洲头', 28.191234, 112.944759, 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Orange_Isle_2019.08.18_10-15-22.jpg/800px-Orange_Isle_2019.08.18_10-15-22.jpg', '湘江中的一个长岛，毛泽东青年艺术雕塑所在地，长沙标志性景点', 0.00, '免费开放，观光车另付', '优点：毛泽东雕塑震撼，湘江风光美，适合散步拍照；缺点：面积大需步行，夏季炎热，节假日人多', 'https://www.xiaohongshu.com/explore/橘子洲攻略,https://www.xiaohongshu.com/explore/橘子洲雕塑', '自然风景', 4.7, 12450, true);
+('橘子洲', '中国', '湖南省', '长沙', '岳麓区', '湖南省长沙市岳麓区橘子洲头', 28.191234, 112.944759, 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/%E5%B2%B3%E9%BA%93%E5%B1%B1%E4%BF%AF%E7%9C%8B%E9%95%BF%E6%B2%99%E5%9F%8E_-_panoramio.jpg/800px-%E5%B2%B3%E9%BA%93%E5%B1%B1%E4%BF%AF%E7%9C%8B%E9%95%BF%E6%B2%99%E5%9F%8E_-_panoramio.jpg', '湘江中的一个长岛，毛泽东青年艺术雕塑所在地，长沙标志性景点', 0.00, '免费开放，观光车另付', '优点：毛泽东雕塑震撼，湘江风光美，适合散步拍照；缺点：面积大需步行，夏季炎热，节假日人多', 'https://www.xiaohongshu.com/explore/橘子洲攻略,https://www.xiaohongshu.com/explore/橘子洲雕塑', '自然风景', 4.7, 12450, true);
 
 -- 岳麓山
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('岳麓山', '中国', '湖南省', '长沙', '岳麓区', '湖南省长沙市岳麓区登高路58号', 28.178234, 112.938759, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Yuelu_Mountain_2019.08.18_08-45-22.jpg/800px-Yuelu_Mountain_2019.08.18_08-45-22.jpg', '南岳衡山七十二峰之一，岳麓书院所在地，长沙人文地标', 0.00, '免费开放，书院另付', '优点：自然风光优美，岳麓书院文化底蕴深，秋季红叶美；缺点：爬山较累，旺季人多，部分景点需另购票', 'https://www.xiaohongshu.com/explore/岳麓山攻略,https://www.xiaohongshu.com/explore/岳麓山红叶', '自然风景', 4.8, 10230, true);
+('岳麓山', '中国', '湖南省', '长沙', '岳麓区', '湖南省长沙市岳麓区登高路58号', 28.178234, 112.938759, 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/%E5%B2%B3%E9%BA%93%E5%B1%B1%E4%BF%AF%E7%9C%8B%E9%95%BF%E6%B2%99%E5%9F%8E_-_panoramio.jpg/800px-%E5%B2%B3%E9%BA%93%E5%B1%B1%E4%BF%AF%E7%9C%8B%E9%95%BF%E6%B2%99%E5%9F%8E_-_panoramio.jpg', '南岳衡山七十二峰之一，岳麓书院所在地，长沙人文地标', 0.00, '免费开放，书院另付', '优点：自然风光优美，岳麓书院文化底蕴深，秋季红叶美；缺点：爬山较累，旺季人多，部分景点需另购票', 'https://www.xiaohongshu.com/explore/岳麓山攻略,https://www.xiaohongshu.com/explore/岳麓山红叶', '自然风景', 4.8, 10230, true);
 
 -- 湖南省博物馆
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('湖南省博物馆', '中国', '湖南省', '长沙', '开福区', '湖南省长沙市开福区东风路50号', 28.201234, 112.978759, 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Hunan_Museum_2019.08.18_14-15-22.jpg/800px-Hunan_Museum_2019.08.18_14-15-22.jpg', '中国八大博物馆之一，马王堆汉墓文物收藏地，辛追夫人闻名于世', 0.00, '免费，需提前预约', '优点：马王堆文物震撼，辛追夫人必看，馆藏丰富；缺点：需提前抢票，周一闭馆，旺季人多', 'https://www.xiaohongshu.com/explore/湘博攻略,https://www.xiaohongshu.com/explore/湘博马王堆', '博物馆', 4.9, 8920, true);
+('湖南省博物馆', '中国', '湖南省', '长沙', '开福区', '湖南省长沙市开福区东风路50号', 28.201234, 112.978759, 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Mawangdui_silk_banner_from_tomb_no1_%28Moon_toad%29.jpg/800px-Mawangdui_silk_banner_from_tomb_no1_%28Moon_toad%29.jpg', '中国八大博物馆之一，马王堆汉墓文物收藏地，辛追夫人闻名于世', 0.00, '免费，需提前预约', '优点：马王堆文物震撼，辛追夫人必看，馆藏丰富；缺点：需提前抢票，周一闭馆，旺季人多', 'https://www.xiaohongshu.com/explore/湘博攻略,https://www.xiaohongshu.com/explore/湘博马王堆', '博物馆', 4.9, 8920, true);
 
 -- 长沙世界之窗
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -31,7 +31,7 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 开福寺
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('开福寺', '中国', '湖南省', '长沙', '开福区', '湖南省长沙市开福区开福寺路219号', 28.215234, 112.968759, 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Kaifu_Temple_2019.08.20_09-15-22.jpg/800px-Kaifu_Temple_2019.08.20_09-15-22.jpg', '中国佛教重点开放寺院之一，始建于五代，香火旺盛', 10.00, '统一10元/人', '优点：历史悠久，香火旺盛，建筑精美；缺点：面积不大，旺季人多', 'https://www.xiaohongshu.com/explore/开福寺攻略,https://www.xiaohongshu.com/explore/开福寺祈福', '宗教文化', 4.5, 4560, true);
+('开福寺', '中国', '湖南省', '长沙', '开福区', '湖南省长沙市开福区开福寺路219号', 28.215234, 112.968759, 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Shanmen_of_Kaifu_Temple_in_Changsha%2C_picture3.jpg/800px-Shanmen_of_Kaifu_Temple_in_Changsha%2C_picture3.jpg', '中国佛教重点开放寺院之一，始建于五代，香火旺盛', 10.00, '统一10元/人', '优点：历史悠久，香火旺盛，建筑精美；缺点：面积不大，旺季人多', 'https://www.xiaohongshu.com/explore/开福寺攻略,https://www.xiaohongshu.com/explore/开福寺祈福', '宗教文化', 4.5, 4560, true);
 
 -- 天心阁
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -39,7 +39,7 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 长沙生态动物园
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('长沙生态动物园', '中国', '湖南省', '长沙', '天心区', '湖南省长沙市天心区暮云镇', 28.085234, 112.995759, 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Changsha_Ecological_Zoo_2019.08.20_11-45-22.jpg/800px-Changsha_Ecological_Zoo_2019.08.20_11-45-22.jpg', '集野生动物保护、科普教育、休闲娱乐于一体的现代化动物园', 120.00, '全价票120元/人', '优点：动物种类多，步行区和车行区结合，适合亲子；缺点：门票较贵，位置较偏，夏季炎热', 'https://www.xiaohongshu.com/explore/生态动物园攻略,https://www.xiaohongshu.com/explore/生态动物园亲子', '亲子游乐', 4.4, 5230, true);
+('长沙生态动物园', '中国', '湖南省', '长沙', '天心区', '湖南省长沙市天心区暮云镇', 28.085234, 112.995759, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Changsha_Ecological_Zoo_20220421.jpg/800px-Changsha_Ecological_Zoo_20220421.jpg', '集野生动物保护、科普教育、休闲娱乐于一体的现代化动物园', 120.00, '全价票120元/人', '优点：动物种类多，步行区和车行区结合，适合亲子；缺点：门票较贵，位置较偏，夏季炎热', 'https://www.xiaohongshu.com/explore/生态动物园攻略,https://www.xiaohongshu.com/explore/生态动物园亲子', '亲子游乐', 4.4, 5230, true);
 
 -- 长沙植物园
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES

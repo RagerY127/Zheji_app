@@ -336,7 +336,7 @@ class _ExplorePageState extends State<ExplorePage> {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Text(
-                  '搜索',
+                  AppTranslations.get('search', _lang),
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
@@ -361,7 +361,7 @@ class _ExplorePageState extends State<ExplorePage> {
           Row(
             children: [
               Text(
-                '搜索结果 (${_searchResults.length})',
+                '${AppTranslations.get('search_results', _lang)} (${_searchResults.length})',
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -378,9 +378,9 @@ class _ExplorePageState extends State<ExplorePage> {
                     _searchResults = [];
                   });
                 },
-                child: const Text(
-                  '清除',
-                  style: TextStyle(
+                child: Text(
+                  AppTranslations.get('clear', _lang),
+                  style: const TextStyle(
                     fontSize: 14,
                     color: Color(0xFF7EC8E3),
                     fontFamily: 'Microsoft YaHei',
@@ -391,12 +391,12 @@ class _ExplorePageState extends State<ExplorePage> {
           ),
           const SizedBox(height: 12),
           if (_searchResults.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 40),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 40),
               child: Center(
                 child: Text(
-                  '没有找到相关内容',
-                  style: TextStyle(
+                  AppTranslations.get('no_related_content', _lang),
+                  style: const TextStyle(
                     fontSize: 16,
                     color: Color(0xFF999999),
                     fontFamily: 'Microsoft YaHei',

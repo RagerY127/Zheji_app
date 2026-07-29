@@ -4,6 +4,7 @@ import '../widgets/date_picker_sheet.dart';
 import '../providers/language_manager.dart';
 import '../models/attraction.dart';
 import 'city_picker_page.dart';
+import 'trip_confirmation_page.dart';
 
 class CreateTripPage extends StatefulWidget {
   const CreateTripPage({super.key});
@@ -106,7 +107,17 @@ class _CreateTripPageState extends State<CreateTripPage> {
               GestureDetector(
                 onTap: _isFormValid
                     ? () {
-                        // TODO: 处理创建逻辑
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (ctx) => TripConfirmationPage(
+                              tripName: _nameController.text.trim(),
+                              startDate: _startDate!,
+                              endDate: _endDate!,
+                              attractions: _attractions,
+                            ),
+                          ),
+                        );
                       }
                     : () {
                         _showValidationHint();
@@ -170,7 +181,7 @@ class _CreateTripPageState extends State<CreateTripPage> {
           '${_startDate!.year}.${_startDate!.month.toString().padLeft(2, '0')}.${_startDate!.day.toString().padLeft(2, '0')}';
       final endStr =
           '${_endDate!.year}.${_endDate!.month.toString().padLeft(2, '0')}.${_endDate!.day.toString().padLeft(2, '0')}';
-      displayText = '$startStr - $endStr（$days天）';
+      displayText = '$startStr - $endStr（$days${t('days_unit')}）';
     } else {
       displayText = t('create_duration_hint');
     }

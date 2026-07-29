@@ -1,8 +1,12 @@
+import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import '../data/city_data.dart';
 import '../i18n/translations.dart';
 import '../providers/language_manager.dart';
 import '../models/attraction.dart';
+import '../services/api_service.dart';
 import 'attraction_selection_page.dart';
 
 class CityPickerPage extends StatefulWidget {
@@ -26,6 +30,9 @@ class _CityPickerPageState extends State<CityPickerPage> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
   final ScrollController _scrollController = ScrollController();
+  final ImagePicker _imagePicker = ImagePicker();
+  final ApiService _apiService = ApiService();
+  bool _isRecognizing = false;
 
   static const double _itemHeight = 48.0;
   static const double _headerHeight = 44.0;
@@ -220,7 +227,7 @@ class _CityPickerPageState extends State<CityPickerPage> {
                           });
                         },
                         child: Padding(
-                          padding: const EdgeInsets.only(right: 12),
+                          padding: const EdgeInsets.only(right: 8),
                           child: Icon(
                             Icons.close,
                             color: Colors.grey.shade500,
@@ -228,6 +235,26 @@ class _CityPickerPageState extends State<CityPickerPage> {
                           ),
                         ),
                       ),
+                    GestureDetector(
+                      onTap: _isRecognizing ? null : _showImageSourceDialog,
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 12),
+                        child: _isRecognizing
+                            ? SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.grey.shade500,
+                                ),
+                              )
+                            : Image.asset(
+                                'images/icon/相机.png',
+                                width: 22,
+                                height: 22,
+                              ),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -574,11 +601,120 @@ class _CityPickerPageState extends State<CityPickerPage> {
           existingAttractions: widget.existingAttractions,
           onAttractionsConfirmed: (attractions) {
             widget.onAttractionsSelected(city, attractions);
-            Navigator.pop(context);
-            Navigator.pop(context);
+            // AttractionSelectionPage._confirmSelection() 已经 pop 了一次
+            // 这里只需要再 pop 一次关闭 CityPickerPage，同时返回新景点
+            Navigator.pop(context, attractions);
           },
         ),
       ),
     );
+  }
+
+  void _showImageSourceDialog() {
+    showModalBottomSheet(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.camera_alt),
+              title: Text(
+                t('take_photo'),
+                style: const TextStyle(fontFamily: 'SimHei'),
+              ),
+              onTap: () {
+                Navigator.pop(context);
+                _pickImage(ImageSource.camera);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library),
+              title: Text(
+                t('choose_from_gallery'),
+                style: const TextStyle(fontFamily: 'SimHei'),
+              ),
+              onTap: () {
+                Navigator.pop(context);
+                _pickImage(ImageSource.gallery);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _pickImage(ImageSource source) async {
+    try {
+      final XFile? image = await _imagePicker.pickImage(
+        source: source,
+        maxWidth: 1024,
+        maxHeight: 1024,
+        imageQuality: 85,
+      );
+
+      if (image == null) return;
+
+      if (!mounted) return;
+      setState(() {
+        _isRecognizing = true;
+      });
+
+      final List<int> imageBytes = await image.readAsBytes();
+      final String base64Image = base64Encode(imageBytes);
+
+      final attractions = await _apiService.recognizeAttractionsFromImage(
+        base64Image,
+      );
+
+      if (!mounted) return;
+
+      if (attractions.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              t('recognition_failed'),
+              style: const TextStyle(fontFamily: 'SimHei'),
+            ),
+            backgroundColor: Colors.orange,
+          ),
+        );
+      } else {
+        // 合并已有景点和新识别的景点
+        final allAttractions = List<Attraction>.from(
+          widget.existingAttractions,
+        );
+        for (final attraction in attractions) {
+          if (!allAttractions.any((a) => a.name == attraction.name)) {
+            allAttractions.add(attraction);
+          }
+        }
+
+        // 使用第一个识别到的景点的城市
+        final city = attractions.first.city.isNotEmpty
+            ? attractions.first.city
+            : '未知';
+        widget.onAttractionsSelected(city, allAttractions);
+        Navigator.pop(context);
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            '${t('recognition_failed')}: $e',
+            style: const TextStyle(fontFamily: 'SimHei'),
+          ),
+          backgroundColor: Colors.red,
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isRecognizing = false;
+        });
+      }
+    }
   }
 }

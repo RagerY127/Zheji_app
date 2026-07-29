@@ -31,7 +31,7 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 广州海洋馆
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('广州海洋馆', '中国', '广东省', '广州', '越秀区', '广州市越秀区先烈中路100号', 23.1456, 113.2745, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Guangzhou_Ocean_Aquarium_2018.jpg/800px-Guangzhou_Ocean_Aquarium_2018.jpg', '广州最大的海洋馆，拥有海底隧道和海洋剧场', 120.00, '成人120元，儿童80元', '优点：海洋生物丰富，海豚表演精彩，适合亲子；缺点：门票较贵，面积较小，节假日人多', 'https://www.xiaohongshu.com/explore/广州海洋馆攻略,https://www.xiaohongshu.com/explore/广州海洋馆海豚', '亲子游乐', 4.3, 5430, true);
+('广州海洋馆', '中国', '广东省', '广州', '越秀区', '广州市越秀区先烈中路100号', 23.1456, 113.2745, 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Beijing_aquarium_1.JPG/800px-Beijing_aquarium_1.JPG', '广州最大的海洋馆，拥有海底隧道和海洋剧场', 120.00, '成人120元，儿童80元', '优点：海洋生物丰富，海豚表演精彩，适合亲子；缺点：门票较贵，面积较小，节假日人多', 'https://www.xiaohongshu.com/explore/广州海洋馆攻略,https://www.xiaohongshu.com/explore/广州海洋馆海豚', '亲子游乐', 4.3, 5430, true);
 
 -- 中山纪念堂
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -43,7 +43,7 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 百万葵园
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('百万葵园', '中国', '广东省', '广州', '南沙区', '广州市南沙区新垦镇百万葵园', 22.6856, 113.5845, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Million_Sunflower_Garden_Guangzhou_2018.jpg/800px-Million_Sunflower_Garden_Guangzhou_2018.jpg', '以向日葵为主题的生态公园，四季花开不断', 150.00, '成人150元，儿童75元', '优点：花海壮观，拍照出片，适合亲子；缺点：门票较贵，位置较远，夏季炎热', 'https://www.xiaohongshu.com/explore/百万葵园攻略,https://www.xiaohongshu.com/explore/百万葵园拍照', '自然风景', 4.4, 4560, true);
+('百万葵园', '中国', '广东省', '广州', '南沙区', '广州市南沙区新垦镇百万葵园', 22.6856, 113.5845, 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Another_view_of_a_sunflower_%283818546159%29.jpg/800px-Another_view_of_a_sunflower_%283818546159%29.jpg', '以向日葵为主题的生态公园，四季花开不断', 150.00, '成人150元，儿童75元', '优点：花海壮观，拍照出片，适合亲子；缺点：门票较贵，位置较远，夏季炎热', 'https://www.xiaohongshu.com/explore/百万葵园攻略,https://www.xiaohongshu.com/explore/百万葵园拍照', '自然风景', 4.4, 4560, true);
 
 -- 宝墨园
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES

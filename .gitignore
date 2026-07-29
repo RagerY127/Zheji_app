@@ -32,6 +32,7 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+.metadata
 
 # Symbolication related
 app.*.symbols
@@ -43,6 +44,18 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
-backend/target/classes/application.properties
+
+# Backend build artifacts
+backend/target/
+
+# Backend sensitive configuration (contains secrets)
 backend/src/main/resources/application.properties
-backend/src/main/resources/application.properties
+
+# Backend test scripts
+backend/test-api.ps1
+backend/test-new-apis.ps1
+backend/update_image_urls.py
+
+# Root level test scripts
+check_img.ps1
+check_img.py

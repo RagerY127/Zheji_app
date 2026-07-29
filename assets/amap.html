@@ -23,6 +23,32 @@
     .marker-pin.selected {
       filter: drop-shadow(0 0 8px rgba(255, 87, 34, 0.8));
     }
+    .marker-number {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      font-family: Arial, sans-serif;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      cursor: pointer;
+    }
+    .distance-label {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      color: #333;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      white-space: nowrap;
+      pointer-events: none;
+    }
   </style>
   <script>
     window._AMapSecurityConfig = {
@@ -36,14 +62,19 @@
   <script>
     var map = null;
     var markers = [];
+    var polylines = [];
+    var distanceLabels = [];
     var attractions = [];
     var selectedId = null;
     var pinImageUrl = null;
+    var isTripMode = false;
+    var dayColors = ['#4A90E2', '#E24A4A', '#4AE24A', '#E2A04A', '#A04AE2', '#4AE2E2', '#E24AA0'];
 
-    window.initMap = function(longitude, latitude, atts, selId, pinImgUrl) {
+    window.initMap = function(longitude, latitude, atts, selId, pinImgUrl, tripMode) {
       attractions = atts || [];
       selectedId = selId;
       pinImageUrl = pinImgUrl;
+      isTripMode = tripMode || false;
       
       try {
         if (map) {
@@ -56,7 +87,12 @@
           viewMode: '2D'
         });
         
-        addMarkers();
+        if (isTripMode) {
+          addTripMarkers();
+          drawRouteLines();
+        } else {
+          addMarkers();
+        }
         
         if (selectedId !== null && selectedId !== undefined) {
           selectMarker(selectedId);
@@ -114,6 +150,130 @@
         map.setFitView(markers, false, [60, 60, 60, 60]);
       }
     }
+    
+    function addTripMarkers() {
+      markers.forEach(m => m.setMap(null));
+      markers = [];
+      
+      if (attractions.length === 0) return;
+      
+      attractions.forEach(function(a, index) {
+        var dayIndex = Math.floor(index / 3); // 每3个景点一天
+        var color = dayColors[dayIndex % dayColors.length];
+        var number = index + 1;
+        
+        var markerContent = createNumberMarker(number, color);
+        
+        var marker = new AMap.Marker({
+          position: [a.longitude, a.latitude],
+          content: markerContent,
+          offset: new AMap.Pixel(-14, -14),
+          extData: { id: a.id, index: index }
+        });
+        
+        marker.setMap(map);
+        markers.push(marker);
+        
+        marker.on('click', function() {
+          if (window.onMarkerClick) {
+            window.onMarkerClick.postMessage(a.id.toString());
+          }
+        });
+      });
+      
+      if (markers.length > 0) {
+        map.setFitView(markers, false, [60, 60, 60, 60]);
+      }
+    }
+    
+    function createNumberMarker(number, color) {
+      var div = document.createElement('div');
+      div.className = 'marker-number';
+      div.style.backgroundColor = color;
+      div.textContent = number;
+      return div;
+    }
+    
+    function drawRouteLines() {
+      polylines.forEach(p => p.setMap(null));
+      polylines = [];
+      distanceLabels.forEach(l => l.setMap(null));
+      distanceLabels = [];
+      
+      if (attractions.length < 2) return;
+      
+      for (var i = 0; i < attractions.length - 1; i++) {
+        var from = attractions[i];
+        var to = attractions[i + 1];
+        var dayIndex = Math.floor(i / 3);
+        var color = dayColors[dayIndex % dayColors.length];
+        
+        var polyline = new AMap.Polyline({
+          path: [
+            [from.longitude, from.latitude],
+            [to.longitude, to.latitude]
+          ],
+          strokeColor: color,
+          strokeWeight: 3,
+          strokeOpacity: 0.8,
+          strokeStyle: 'solid'
+        });
+        
+        polyline.setMap(map);
+        polylines.push(polyline);
+        
+        // 添加距离标签（中点位置）
+        var midLng = (from.longitude + to.longitude) / 2;
+        var midLat = (from.latitude + to.latitude) / 2;
+        
+        var labelContent = document.createElement('div');
+        labelContent.className = 'distance-label';
+        labelContent.textContent = '...';
+        
+        var label = new AMap.Marker({
+          position: [midLng, midLat],
+          content: labelContent,
+          offset: new AMap.Pixel(-20, -10),
+          zIndex: 100
+        });
+        
+        label.setMap(map);
+        distanceLabels.push(label);
+      }
+    }
+    
+    window.updateRouteSegments = function(segments) {
+      if (!segments || segments.length === 0) return;
+      
+      distanceLabels.forEach(l => l.setMap(null));
+      distanceLabels = [];
+      
+      for (var i = 0; i < segments.length && i < attractions.length - 1; i++) {
+        var segment = segments[i];
+        var from = attractions[i];
+        var to = attractions[i + 1];
+        
+        var midLng = (from.longitude + to.longitude) / 2;
+        var midLat = (from.latitude + to.latitude) / 2;
+        
+        var distanceKm = (segment.distance / 1000).toFixed(1);
+        var durationMin = Math.ceil(segment.duration / 60);
+        
+        var labelContent = document.createElement('div');
+        labelContent.className = 'distance-label';
+        labelContent.textContent = distanceKm + 'km · ' + durationMin + 'min';
+        
+        var label = new AMap.Marker({
+          position: [midLng, midLat],
+          content: labelContent,
+          offset: new AMap.Pixel(-30, -10),
+          zIndex: 100
+        });
+        
+        label.setMap(map);
+        distanceLabels.push(label);
+      }
+    };
     
     function createMarkerContent(isSelected) {
       if (pinImageUrl) {

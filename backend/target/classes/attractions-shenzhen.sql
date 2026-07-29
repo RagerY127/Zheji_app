@@ -35,7 +35,7 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 锦绣中华民俗村
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('锦绣中华民俗村', '中国', '广东省', '深圳', '南山区', '深圳市南山区深南大道9003号', 22.5347, 113.9647, 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Splendid_China_Folk_Village_Shenzhen_2018.jpg/800px-Splendid_China_Folk_Village_Shenzhen_2018.jpg', '中国第一个文化主题公园，汇集中国各民族建筑和民俗文化', 200.00, '锦绣中华200元，民俗村200元，联票220元', '优点：民族文化丰富，建筑精美，演出精彩；缺点：门票较贵，部分区域较小，节假日人多', 'https://www.xiaohongshu.com/explore/锦绣中华攻略,https://www.xiaohongshu.com/explore/锦绣中华拍照', '主题乐园', 4.4, 5430, true);
+('锦绣中华民俗村', '中国', '广东省', '深圳', '南山区', '深圳市南山区深南大道9003号', 22.5347, 113.9647, 'https://upload.wikimedia.org/wikipedia/commons/7/7a/Miniature_Great_Wall_of_China.jpg', '中国第一个文化主题公园，汇集中国各民族建筑和民俗文化', 200.00, '锦绣中华200元，民俗村200元，联票220元', '优点：民族文化丰富，建筑精美，演出精彩；缺点：门票较贵，部分区域较小，节假日人多', 'https://www.xiaohongshu.com/explore/锦绣中华攻略,https://www.xiaohongshu.com/explore/锦绣中华拍照', '主题乐园', 4.4, 5430, true);
 
 -- 深圳野生动物园
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -47,15 +47,15 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 深圳欢乐谷
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('深圳欢乐谷', '中国', '广东省', '深圳', '南山区', '深圳市南山区侨城西街1号', 22.5447, 113.9747, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Shenzhen_Happy_Valley_2018.jpg/800px-Shenzhen_Happy_Valley_2018.jpg', '深圳大型现代主题乐园，拥有众多刺激的游乐设施', 230.00, '全日票230元，夜场票120元', '优点：项目刺激，适合年轻人，夜场氛围好；缺点：门票较贵，排队时间长，节假日人多', 'https://www.xiaohongshu.com/explore/深圳欢乐谷攻略,https://www.xiaohongshu.com/explore/深圳欢乐谷拍照', '主题乐园', 4.5, 8920, true);
+('深圳欢乐谷', '中国', '广东省', '深圳', '南山区', '深圳市南山区侨城西街1号', 22.5447, 113.9747, 'https://upload.wikimedia.org/wikipedia/commons/d/d9/%E6%B7%B1%E5%9C%B3%E6%AC%A2%E4%B9%90%E8%B0%B7%E2%80%94%E6%AD%A3%E9%97%A8.jpg', '深圳大型现代主题乐园，拥有众多刺激的游乐设施', 230.00, '全日票230元，夜场票120元', '优点：项目刺激，适合年轻人，夜场氛围好；缺点：门票较贵，排队时间长，节假日人多', 'https://www.xiaohongshu.com/explore/深圳欢乐谷攻略,https://www.xiaohongshu.com/explore/深圳欢乐谷拍照', '主题乐园', 4.5, 8920, true);
 
 -- 深圳海洋世界
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('深圳海洋世界', '中国', '广东省', '深圳', '盐田区', '深圳市盐田区小梅沙海滨', 22.5847, 114.3147, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Shenzhen_Ocean_World_2018.jpg/800px-Shenzhen_Ocean_World_2018.jpg', '集海洋动物展示、海洋剧场、游乐设施于一体的海洋主题公园', 180.00, '成人180元，儿童120元', '优点：海洋生物丰富，海豚表演精彩，适合亲子；缺点：门票较贵，面积较小，节假日人多', 'https://www.xiaohongshu.com/explore/深圳海洋世界攻略,https://www.xiaohongshu.com/explore/深圳海洋世界海豚', '亲子游乐', 4.3, 5430, true);
+('深圳海洋世界', '中国', '广东省', '深圳', '盐田区', '深圳市盐田区小梅沙海滨', 22.5847, 114.3147, 'https://upload.wikimedia.org/wikipedia/commons/5/5b/Minghua_Ship_of_Shekou_Sea_World.jpg', '集海洋动物展示、海洋剧场、游乐设施于一体的海洋主题公园', 180.00, '成人180元，儿童120元', '优点：海洋生物丰富，海豚表演精彩，适合亲子；缺点：门票较贵，面积较小，节假日人多', 'https://www.xiaohongshu.com/explore/深圳海洋世界攻略,https://www.xiaohongshu.com/explore/深圳海洋世界海豚', '亲子游乐', 4.3, 5430, true);
 
 -- 大鹏古城
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('大鹏古城', '中国', '广东省', '深圳', '大鹏新区', '深圳市大鹏新区鹏城社区', 22.5947, 114.4847, 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Dapeng_Ancient_City_Shenzhen_2018.jpg/800px-Dapeng_Ancient_City_Shenzhen_2018.jpg', '深圳保存最完整的古城，始建于明代，有"沿海所城，大鹏为最"之称', 0.00, '免费开放', '优点：历史底蕴深厚，建筑古朴，拍照出片；缺点：位置较远，商业化程度一般，周边配套少', 'https://www.xiaohongshu.com/explore/大鹏古城攻略,https://www.xiaohongshu.com/explore/大鹏古城拍照', '历史古迹', 4.4, 4560, true);
+('大鹏古城', '中国', '广东省', '深圳', '大鹏新区', '深圳市大鹏新区鹏城社区', 22.5947, 114.4847, 'https://upload.wikimedia.org/wikipedia/commons/2/21/Dapeng_Fortress%2C_Shenzhen_%2832%29.jpg', '深圳保存最完整的古城，始建于明代，有"沿海所城，大鹏为最"之称', 0.00, '免费开放', '优点：历史底蕴深厚，建筑古朴，拍照出片；缺点：位置较远，商业化程度一般，周边配套少', 'https://www.xiaohongshu.com/explore/大鹏古城攻略,https://www.xiaohongshu.com/explore/大鹏古城拍照', '历史古迹', 4.4, 4560, true);
 
 -- 较场尾
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -67,7 +67,7 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 西涌海滩
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('西涌海滩', '中国', '广东省', '深圳', '大鹏新区', '深圳市大鹏新区南澳西涌', 22.4847, 114.5347, 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Xichong_Beach_Shenzhen_2018.jpg/800px-Xichong_Beach_Shenzhen_2018.jpg', '深圳最美的海滩之一，沙质细白，海水清澈，是冲浪和露营的胜地', 13.00, '门票13元/人', '优点：沙质细腻，海水清澈，适合冲浪露营；缺点：位置较远，交通不便，节假日人多', 'https://www.xiaohongshu.com/explore/西涌攻略,https://www.xiaohongshu.com/explore/西涌冲浪', '自然风景', 4.7, 7650, true);
+('西涌海滩', '中国', '广东省', '深圳', '大鹏新区', '深圳市大鹏新区南澳西涌', 22.4847, 114.5347, 'https://upload.wikimedia.org/wikipedia/commons/3/3c/Xichong.jpg', '深圳最美的海滩之一，沙质细白，海水清澈，是冲浪和露营的胜地', 13.00, '门票13元/人', '优点：沙质细腻，海水清澈，适合冲浪露营；缺点：位置较远，交通不便，节假日人多', 'https://www.xiaohongshu.com/explore/西涌攻略,https://www.xiaohongshu.com/explore/西涌冲浪', '自然风景', 4.7, 7650, true);
 
 -- 东涌海滩
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES

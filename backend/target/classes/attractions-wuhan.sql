@@ -3,15 +3,15 @@
 
 -- 黄鹤楼
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('黄鹤楼', '中国', '湖北省', '武汉', '武昌区', '湖北省武汉市武昌区蛇山西山坡特1号', 30.544395, 114.302392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Yellow_Crane_Tower_2019.jpg/800px-Yellow_Crane_Tower_2019.jpg', '江南三大名楼之一，始建于三国时期，因崔颢诗"昔人已乘黄鹤去"闻名天下', 70.00, '全价票70元/人，学生半价', '优点：武汉地标，历史底蕴深厚，登顶可览长江美景；缺点：门票较贵，节假日人多，重建建筑非原物', 'https://www.xiaohongshu.com/explore/黄鹤楼攻略,https://www.xiaohongshu.com/explore/黄鹤楼拍照', '历史古迹', 4.6, 12450, true);
+('黄鹤楼', '中国', '湖北省', '武汉', '武昌区', '湖北省武汉市武昌区蛇山西山坡特1号', 30.544395, 114.302392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Yellow_Crane_Tower%2C_Wuhan_%2810160154615%29.jpg/800px-Yellow_Crane_Tower%2C_Wuhan_%2810160154615%29.jpg', '江南三大名楼之一，始建于三国时期，因崔颢诗"昔人已乘黄鹤去"闻名天下', 70.00, '全价票70元/人，学生半价', '优点：武汉地标，历史底蕴深厚，登顶可览长江美景；缺点：门票较贵，节假日人多，重建建筑非原物', 'https://www.xiaohongshu.com/explore/黄鹤楼攻略,https://www.xiaohongshu.com/explore/黄鹤楼拍照', '历史古迹', 4.6, 12450, true);
 
 -- 东湖
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('东湖', '中国', '湖北省', '武汉', '武昌区', '湖北省武汉市武昌区沿湖大道168号', 30.562395, 114.352392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/East_Lake_Wuhan_2019.jpg/800px-East_Lake_Wuhan_2019.jpg', '中国最大的城中湖，水域面积33平方公里，由听涛、磨山、落雁、吹笛四个景区组成', 0.00, '免费开放，部分景点收费', '优点：面积广阔，风景优美，适合骑行散步；缺点：面积太大容易累，部分区域商业化', 'https://www.xiaohongshu.com/explore/东湖攻略,https://www.xiaohongshu.com/explore/东湖骑行', '自然风景', 4.7, 10230, true);
+('东湖', '中国', '湖北省', '武汉', '武昌区', '湖北省武汉市武昌区沿湖大道168号', 30.562395, 114.352392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Wuhan_-_Houhu_-_Wuguang_Gaotie_-_P1520196.JPG/800px-Wuhan_-_Houhu_-_Wuguang_Gaotie_-_P1520196.JPG', '中国最大的城中湖，水域面积33平方公里，由听涛、磨山、落雁、吹笛四个景区组成', 0.00, '免费开放，部分景点收费', '优点：面积广阔，风景优美，适合骑行散步；缺点：面积太大容易累，部分区域商业化', 'https://www.xiaohongshu.com/explore/东湖攻略,https://www.xiaohongshu.com/explore/东湖骑行', '自然风景', 4.7, 10230, true);
 
 -- 武汉大学
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('武汉大学', '中国', '湖北省', '武汉', '武昌区', '湖北省武汉市武昌区八一路299号', 30.539395, 114.363392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Wuhan_University_2019.jpg/800px-Wuhan_University_2019.jpg', '中国最美大学之一，民国建筑古朴典雅，春季樱花闻名', 0.00, '免费开放，樱花季需预约', '优点：民国建筑精美，樱花季绝美，学术氛围浓厚；缺点：樱花季人极多，需提前预约', 'https://www.xiaohongshu.com/explore/武大攻略,https://www.xiaohongshu.com/explore/武大樱花', '文化街区', 4.8, 8920, true);
+('武汉大学', '中国', '湖北省', '武汉', '武昌区', '湖北省武汉市武昌区八一路299号', 30.539395, 114.363392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Wuhan_University_Sakura_Castle.jpg/800px-Wuhan_University_Sakura_Castle.jpg', '中国最美大学之一，民国建筑古朴典雅，春季樱花闻名', 0.00, '免费开放，樱花季需预约', '优点：民国建筑精美，樱花季绝美，学术氛围浓厚；缺点：樱花季人极多，需提前预约', 'https://www.xiaohongshu.com/explore/武大攻略,https://www.xiaohongshu.com/explore/武大樱花', '文化街区', 4.8, 8920, true);
 
 -- 户部巷
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -23,15 +23,15 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 武汉长江大桥
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('武汉长江大桥', '中国', '湖北省', '武汉', '汉阳区', '湖北省武汉市汉阳区滨江大道', 30.549395, 114.285392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Wuhan_Yangtze_River_Bridge_2019.jpg/800px-Wuhan_Yangtze_River_Bridge_2019.jpg', '新中国成立后在长江上修建的第一座公铁两用桥，被誉为"万里长江第一桥"', 0.00, '免费开放', '优点：历史意义深远，夜景壮观，可步行过江；缺点：桥上风大，拍照角度受限', 'https://www.xiaohongshu.com/explore/长江大桥攻略,https://www.xiaohongshu.com/explore/长江大桥夜景', '历史古迹', 4.6, 6540, true);
+('武汉长江大桥', '中国', '湖北省', '武汉', '汉阳区', '湖北省武汉市汉阳区滨江大道', 30.549395, 114.285392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Wuhan_Yangtze_River_Bridge.jpg/800px-Wuhan_Yangtze_River_Bridge.jpg', '新中国成立后在长江上修建的第一座公铁两用桥，被誉为"万里长江第一桥"', 0.00, '免费开放', '优点：历史意义深远，夜景壮观，可步行过江；缺点：桥上风大，拍照角度受限', 'https://www.xiaohongshu.com/explore/长江大桥攻略,https://www.xiaohongshu.com/explore/长江大桥夜景', '历史古迹', 4.6, 6540, true);
 
 -- 归元寺
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('归元寺', '中国', '湖北省', '武汉', '汉阳区', '湖北省武汉市汉阳区归元寺路20号', 30.553395, 114.267392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Guiyuan_Temple_Wuhan_2019.jpg/800px-Guiyuan_Temple_Wuhan_2019.jpg', '武汉四大佛教丛林之一，始建于清顺治年间，以罗汉堂闻名', 20.00, '统一20元/人', '优点：香火旺盛，数罗汉有趣，建筑精美；缺点：旺季人多，部分区域商业化', 'https://www.xiaohongshu.com/explore/归元寺攻略,https://www.xiaohongshu.com/explore/归元寺罗汉', '宗教文化', 4.7, 5890, true);
+('归元寺', '中国', '湖北省', '武汉', '汉阳区', '湖北省武汉市汉阳区归元寺路20号', 30.553395, 114.267392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Guiyuan_temple_Wuhan1.jpg/800px-Guiyuan_temple_Wuhan1.jpg', '武汉四大佛教丛林之一，始建于清顺治年间，以罗汉堂闻名', 20.00, '统一20元/人', '优点：香火旺盛，数罗汉有趣，建筑精美；缺点：旺季人多，部分区域商业化', 'https://www.xiaohongshu.com/explore/归元寺攻略,https://www.xiaohongshu.com/explore/归元寺罗汉', '宗教文化', 4.7, 5890, true);
 
 -- 湖北省博物馆
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('湖北省博物馆', '中国', '湖北省', '武汉', '武昌区', '湖北省武汉市武昌区东湖路160号', 30.562395, 114.362392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Hubei_Provincial_Museum_2019.jpg/800px-Hubei_Provincial_Museum_2019.jpg', '国家一级博物馆，馆藏曾侯乙编钟、越王勾践剑等国宝级文物', 0.00, '免费，需提前预约', '优点：馆藏丰富，编钟表演精彩，免费参观；缺点：需提前抢票，周一闭馆，安检严格', 'https://www.xiaohongshu.com/explore/省博攻略,https://www.xiaohongshu.com/explore/省博编钟', '博物馆', 4.8, 6780, true);
+('湖北省博物馆', '中国', '湖北省', '武汉', '武昌区', '湖北省武汉市武昌区东湖路160号', 30.562395, 114.362392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Bianzhong_of_Marquis_Yi_of_Zeng.jpg/800px-Bianzhong_of_Marquis_Yi_of_Zeng.jpg', '国家一级博物馆，馆藏曾侯乙编钟、越王勾践剑等国宝级文物', 0.00, '免费，需提前预约', '优点：馆藏丰富，编钟表演精彩，免费参观；缺点：需提前抢票，周一闭馆，安检严格', 'https://www.xiaohongshu.com/explore/省博攻略,https://www.xiaohongshu.com/explore/省博编钟', '博物馆', 4.8, 6780, true);
 
 -- 武汉欢乐谷
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -59,11 +59,11 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 汉口江滩
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('汉口江滩', '中国', '湖北省', '武汉', '江岸区', '湖北省武汉市江岸区沿江大道', 30.588395, 114.298392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Hankou_Riverside_2019.jpg/800px-Hankou_Riverside_2019.jpg', '亚洲最大的城市内陆江滩公园，长江两岸夜景壮观', 0.00, '免费开放', '优点：夜景壮观，适合散步跑步，江风习习；缺点：夏季较热，部分区域商业化', 'https://www.xiaohongshu.com/explore/江滩攻略,https://www.xiaohongshu.com/explore/江滩夜景', '自然风景', 4.6, 6780, true);
+('汉口江滩', '中国', '湖北省', '武汉', '江岸区', '湖北省武汉市江岸区沿江大道', 30.588395, 114.298392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Skyline_of_Wuhan.jpg/800px-Skyline_of_Wuhan.jpg', '亚洲最大的城市内陆江滩公园，长江两岸夜景壮观', 0.00, '免费开放', '优点：夜景壮观，适合散步跑步，江风习习；缺点：夏季较热，部分区域商业化', 'https://www.xiaohongshu.com/explore/江滩攻略,https://www.xiaohongshu.com/explore/江滩夜景', '自然风景', 4.6, 6780, true);
 
 -- 古琴台
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('古琴台', '中国', '湖北省', '武汉', '汉阳区', '湖北省武汉市汉阳区古琴台路', 30.558395, 114.262392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Guqin_Tai_2019.jpg/800px-Guqin_Tai_2019.jpg', '中国音乐文化古迹，伯牙子期高山流水遇知音的故事发生地', 15.00, '统一15元/人', '优点：历史底蕴深厚，建筑精美，文化意义深远；缺点：面积较小，旺季人多', 'https://www.xiaohongshu.com/explore/古琴台攻略,https://www.xiaohongshu.com/explore/古琴台历史', '历史古迹', 4.5, 3890, true);
+('古琴台', '中国', '湖北省', '武汉', '汉阳区', '湖北省武汉市汉阳区古琴台路', 30.558395, 114.262392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Lute_Platform.jpg/800px-Lute_Platform.jpg', '中国音乐文化古迹，伯牙子期高山流水遇知音的故事发生地', 15.00, '统一15元/人', '优点：历史底蕴深厚，建筑精美，文化意义深远；缺点：面积较小，旺季人多', 'https://www.xiaohongshu.com/explore/古琴台攻略,https://www.xiaohongshu.com/explore/古琴台历史', '历史古迹', 4.5, 3890, true);
 
 -- 晴川阁
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
@@ -71,4 +71,4 @@ INSERT INTO attraction (name, country, province, city, district, address, latitu
 
 -- 长春观
 INSERT INTO attraction (name, country, province, city, district, address, latitude, longitude, image_url, description, ticket_price, ticket_note, xiaohongshu_summary, xiaohongshu_links, category, rating, visit_count, is_popular) VALUES
-('长春观', '中国', '湖北省', '武汉', '武昌区', '湖北省武汉市武昌区武珞路269号', 30.538395, 114.328392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Changchun_Temple_2019.jpg/800px-Changchun_Temple_2019.jpg', '中国著名的道教宫观，始建于元代，为道教全真丛林', 10.00, '统一10元/人', '优点：道教文化深厚，建筑精美，香火旺盛；缺点：面积较小，知名度不高', 'https://www.xiaohongshu.com/explore/长春观攻略,https://www.xiaohongshu.com/explore/长春观道教', '宗教文化', 4.5, 3230, true);
+('长春观', '中国', '湖北省', '武汉', '武昌区', '湖北省武汉市武昌区武珞路269号', 30.538395, 114.328392, 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Changchun-Temple-TaiQingDian-DaoDeJing-0315.jpg/800px-Changchun-Temple-TaiQingDian-DaoDeJing-0315.jpg', '中国著名的道教宫观，始建于元代，为道教全真丛林', 10.00, '统一10元/人', '优点：道教文化深厚，建筑精美，香火旺盛；缺点：面积较小，知名度不高', 'https://www.xiaohongshu.com/explore/长春观攻略,https://www.xiaohongshu.com/explore/长春观道教', '宗教文化', 4.5, 3230, true);
